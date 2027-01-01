@@ -38,6 +38,7 @@ Ne engedélyezd az éles kártyaterhelést a bemutatóadatokkal. Éles használa
 - `api/checkout-status.js`: sikeres visszatéréskor a fizetési státusz lekérdezése.
 - `api/stripe-webhook.js`: Stripe webhook aláírásellenőrzése.
 - `assets/*.svg`: saját készítésű, márkajelzés nélküli fallback illusztrációk; elsődlegesen Unsplash mintafotók jelennek meg.
+- `shop-standalone.html`: a teljes bemutatóáruház egyetlen HTML-fájlba csomagolva, beágyazott CSS-sel, JavaScripttel és SVG fallback képekkel. A termékfotókhoz internetkapcsolat szükséges.
 
 ## Tesztek
 

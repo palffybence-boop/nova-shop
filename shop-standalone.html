@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Független Nike-termékes webshop demó sportcipőkkel, kereséssel és kosárral." />
+    <title>NIKE — Mozgásban vagy</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22 font-family=%22Arial%22 font-weight=%22bold%22>N</text></svg>" />
+    <style>
+:root {
+  color-scheme: light;
+  --ink: #111;
+  --muted: #6b6b6b;
+  --line: #e5e5e5;
+  --paper: #fff;
+  --soft: #f5f5f3;
+  --lime: #d4f352;
+  --red: #d8342b;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { color: inherit; cursor: pointer; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+
+.demo-banner { min-height: 31px; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 5px 15px; color: #fff; background: #141414; font-size: 10px; letter-spacing: .035em; text-align: center; }
+.demo-banner span:first-child { color: var(--lime); font-weight: 700; }
+.banner-divider { color: #8b8b8b; }
+.service-bar { height: 34px; display: flex; align-items: center; justify-content: space-between; padding: 0 5.2%; background: #f5f5f5; font-size: 11px; }
+.service-bar div { display: flex; align-items: center; gap: 12px; }
+.service-bar a { text-decoration: none; }
+.site-header { height: 72px; position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 122px 1fr auto; align-items: center; padding: 0 5.2%; background: rgba(255,255,255,.97); border-bottom: 1px solid #eee; }
+.wordmark { width: max-content; color: var(--ink); text-decoration: none; font-size: 29px; font-weight: 950; letter-spacing: -.09em; font-style: italic; }
+.wordmark-dot { color: var(--red); }
+.main-nav { display: flex; align-items: center; justify-content: center; gap: clamp(18px,2.4vw,36px); height: 100%; }
+.main-nav a { height: 100%; position: relative; display: flex; align-items: center; text-decoration: none; font-size: 13px; font-weight: 700; }
+.main-nav a::after { content: ""; position: absolute; height: 2px; left: 0; right: 0; bottom: 16px; background: var(--ink); transform: scaleX(0); transition: transform .2s; }
+.main-nav a:hover::after, .main-nav a:focus-visible::after { transform: scaleX(1); }
+.main-nav .sale-link { color: var(--red); }
+.header-tools { display: flex; align-items: center; justify-content: flex-end; gap: 9px; }
+.search-box { width: 164px; height: 39px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 22px; background: #f5f5f5; }
+.search-box:focus-within { outline: 2px solid #aaa; outline-offset: 1px; }
+.search-box svg, .icon-button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+.search-box input { min-width: 0; width: 100%; padding: 0; border: 0; outline: 0; background: transparent; font-size: 12px; }
+.search-box input::placeholder { color: #777; }
+.icon-button { width: 38px; height: 38px; position: relative; display: inline-grid; place-items: center; border: 0; border-radius: 50%; background: transparent; }
+.icon-button:hover { background: #f1f1f1; }
+.favorite-shortcut svg { fill: transparent; }
+.favorite-shortcut[aria-pressed="true"] { color: var(--red); }
+.favorite-shortcut[aria-pressed="true"] svg { fill: currentColor; }
+.cart-count { position: absolute; top: 0; right: -1px; min-width: 17px; height: 17px; display: grid; place-items: center; padding: 0 4px; border-radius: 50px; color: #fff; background: var(--ink); font-size: 10px; font-weight: 700; }
+.menu-toggle { display: none; }
+
+.hero { min-height: 490px; position: relative; display: flex; align-items: center; overflow: hidden; background: #d8d9d4; }
+.hero-image { position: absolute; inset: 0 0 0 42%; width: 58%; height: 100%; object-fit: cover; object-position: center 53%; }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg,#f1f0eb 0%,#f1f0eb 35%,rgba(241,240,235,.82) 47%,rgba(241,240,235,0) 69%); }
+.hero-content { width: min(70%,880px); position: relative; z-index: 1; padding: 56px 0 66px 9%; }
+.eyebrow { margin: 0 0 15px; color: #575757; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.hero h1 { margin: 0; max-width: 760px; font-size: clamp(52px,6.4vw,86px); font-weight: 900; letter-spacing: -.075em; line-height: .91; text-transform: uppercase; }
+.hero-description { max-width: 370px; margin: 23px 0 25px; color: #454545; font-size: 14px; line-height: 1.65; }
+.button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 24px; padding: 0 20px; border: 1px solid transparent; border-radius: 30px; text-decoration: none; font-size: 12px; font-weight: 700; transition: transform .18s, background .18s, color .18s; }
+.button:hover { transform: translateY(-2px); }
+.button-dark { color: #fff; background: var(--ink); }
+.button-dark:hover { background: #333; }
+.button-light { color: var(--ink); background: #fff; }
+.button-outline { border-color: #bbb; background: transparent; }
+.hero-caption { position: absolute; right: 5.2%; bottom: 20px; z-index: 1; display: flex; gap: 18px; font-size: 10px; font-weight: 800; letter-spacing: .13em; }
+.benefits { min-height: 52px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px; padding: 10px 18px; border-bottom: 1px solid var(--line); color: #424242; font-size: 11px; }
+.benefits span:nth-child(even) { color: #aaa; }
+.section-wrap { max-width: 1440px; margin: 0 auto; padding-left: 5.2%; padding-right: 5.2%; }
+.catalog { padding-top: 66px; padding-bottom: 82px; }
+.catalog-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 29px; }
+.catalog-heading .eyebrow { margin-bottom: 10px; }
+.catalog-heading h2, .story-copy h2 { margin: 0; font-size: clamp(30px,4vw,48px); font-weight: 850; letter-spacing: -.055em; line-height: 1; }
+.catalog-note { max-width: 270px; margin: 0 0 2px; color: #777; font-size: 11px; line-height: 1.5; text-align: right; }
+.category-row { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
+.category-list { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.category-list::-webkit-scrollbar { display: none; }
+.category-chip { min-height: 33px; flex: 0 0 auto; padding: 0 14px; border: 1px solid transparent; border-radius: 20px; background: transparent; font-size: 11px; font-weight: 700; }
+.category-chip:hover { background: #f4f4f4; }
+.category-chip.active { border-color: var(--ink); color: #fff; background: var(--ink); }
+.sort-control { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; color: #666; font-size: 11px; }
+.sort-control select { max-width: 150px; padding: 8px 25px 8px 4px; border: 0; color: var(--ink); background: transparent; font-size: 11px; font-weight: 700; }
+.result-line { display: flex; justify-content: space-between; padding: 17px 1px 14px; color: #747474; font-size: 10px; }
+.result-line span:last-child { color: #909090; font-weight: 700; letter-spacing: .1em; }
+.product-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 36px 15px; }
+.product-card { min-width: 0; }
+.product-art { aspect-ratio: 1 / 1.08; position: relative; overflow: hidden; background: #f1f1ef; }
+.product-art img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .45s cubic-bezier(.2,.75,.2,1); }
+.product-card:hover .product-art img { transform: scale(1.045); }
+.product-label { position: absolute; top: 13px; left: 13px; z-index: 1; padding: 6px 8px; color: #353535; background: rgba(255,255,255,.92); font-size: 9px; font-weight: 800; letter-spacing: .07em; }
+.product-label.sale { color: #fff; background: var(--red); }
+.product-favorite { position: absolute; top: 9px; right: 9px; z-index: 1; width: 37px; height: 37px; border: 0; border-radius: 50%; background: rgba(255,255,255,.9); font-size: 20px; }
+.product-favorite[aria-pressed="true"] { color: var(--red); }
+.product-favorite[aria-pressed="true"]::first-letter { color: var(--red); }
+.product-details { padding: 13px 2px 0; }
+.product-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.product-title-row h3 { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.35; }
+.product-price { flex: 0 0 auto; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.product-category, .product-color { margin: 4px 0 0; color: #777; font-size: 11px; line-height: 1.4; }
+.product-color { margin-top: 2px; color: #939393; }
+.product-options { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 12px; }
+.size-select { min-width: 0; height: 38px; padding: 0 9px; border: 1px solid #d7d7d7; border-radius: 3px; color: #333; background: #fff; font-size: 11px; }
+.add-button { min-width: 75px; height: 38px; padding: 0 13px; border: 1px solid #171717; border-radius: 3px; color: #fff; background: #171717; font-size: 11px; font-weight: 700; }
+.add-button:hover { color: #111; background: #fff; }
+.no-results { padding: 65px 20px 25px; text-align: center; }
+.no-results h3 { margin: 0 0 8px; font-size: 23px; }
+.no-results p { margin: 0 0 20px; color: #777; font-size: 13px; }
+
+.story-band { min-height: 330px; display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 55px 9%; color: white; background: #111; }
+.story-copy .eyebrow { color: var(--lime); }
+.story-copy h2 { font-size: clamp(42px,6vw,72px); text-transform: uppercase; }
+.story-copy > p:not(.eyebrow) { max-width: 390px; margin: 17px 0 23px; color: #c7c7c7; font-size: 13px; line-height: 1.6; }
+.story-stats { width: clamp(150px,24vw,285px); height: clamp(150px,24vw,285px); display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #515151; border-radius: 50%; transform: rotate(-12deg); }
+.stat-number { font-size: clamp(32px,6vw,67px); font-weight: 900; letter-spacing: -.08em; }
+.stat-label { color: var(--lime); font-size: 12px; font-weight: 800; letter-spacing: .3em; }
+.footer { padding: 41px 5.2% 18px; color: #e7e7e7; background: #111; }
+.footer-main { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 110px 1fr auto; align-items: start; gap: 24px; }
+.footer-mark { color: #fff; font-size: 25px; }
+.footer-main p { max-width: 560px; margin: 1px 0; color: #aaa; font-size: 11px; line-height: 1.6; }
+.footer-links { display: flex; gap: 16px; }
+.footer-links a { color: #ddd; text-decoration: none; font-size: 10px; }
+.footer-links a:hover { text-decoration: underline; }
+.footer-bottom { max-width: 1440px; display: flex; justify-content: space-between; gap: 15px; margin: 33px auto 0; padding-top: 14px; border-top: 1px solid #3a3a3a; color: #929292; font-size: 10px; }
+
+.cart-panel { width: min(460px,100vw); height: 100dvh; position: fixed; top: 0; right: 0; z-index: 31; display: flex; flex-direction: column; padding: 24px; background: #fff; box-shadow: -16px 0 50px rgba(0,0,0,.12); transform: translateX(105%); transition: transform .32s ease; }
+.cart-panel.open { transform: translateX(0); }
+.cart-header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 17px; border-bottom: 1px solid var(--line); }
+.cart-header .eyebrow { margin: 4px 0 7px; }
+.cart-header h2 { margin: 0; font-size: 26px; letter-spacing: -.05em; }
+.cart-header h2 span { color: #777; font-size: 14px; font-weight: 500; }
+.close-cart { font-size: 30px; font-weight: 300; }
+.cart-demo-note { margin: 14px 0 0; padding: 10px 12px; color: #514b35; background: #f7f5ed; font-size: 10px; line-height: 1.5; }
+.cart-items { flex: 1; overflow-y: auto; }
+.cart-line { display: grid; grid-template-columns: 85px 1fr auto; gap: 13px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.cart-line img { width: 85px; height: 90px; object-fit: cover; background: #f2f2f0; }
+.cart-line-info h3 { margin: 3px 0 5px; font-size: 13px; }
+.cart-line-info p { margin: 3px 0; color: #777; font-size: 10px; }
+.cart-line-actions { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.quantity-control { height: 28px; display: flex; align-items: center; gap: 8px; padding: 0 6px; border: 1px solid #ddd; border-radius: 3px; font-size: 11px; }
+.quantity-control button, .remove-line { padding: 0; border: 0; background: transparent; }
+.quantity-control button { width: 20px; height: 24px; font-size: 14px; }
+.remove-line { color: #6b6b6b; text-decoration: underline; font-size: 10px; }
+.cart-line-price { padding-top: 4px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.cart-empty { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.empty-icon { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid #ddd; border-radius: 50%; font-size: 21px; }
+.cart-empty h3 { margin: 16px 0 6px; font-size: 16px; }
+.cart-empty p { max-width: 260px; margin: 0 0 18px; color: #777; font-size: 12px; line-height: 1.5; }
+.cart-footer { padding-top: 15px; border-top: 1px solid var(--line); }
+.subtotal-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+.subtotal-row strong { font-size: 15px; }
+.shipping-note, .checkout-caption { color: #777; font-size: 10px; }
+.shipping-note { margin: 8px 0 14px; }
+.checkout-button { width: 100%; }
+.checkout-caption { margin: 9px 0 0; text-align: center; line-height: 1.45; }
+.overlay { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.36); opacity: 0; pointer-events: none; transition: opacity .28s; }
+.overlay.open { opacity: 1; pointer-events: auto; }
+.toast { max-width: calc(100vw - 32px); position: fixed; left: 50%; bottom: 22px; z-index: 40; padding: 12px 18px; border-radius: 4px; color: #fff; background: #151515; font-size: 12px; text-align: center; opacity: 0; pointer-events: none; transform: translate(-50%,15px); transition: .2s; }
+.toast.show { opacity: 1; transform: translate(-50%,0); }
+body.cart-open { overflow: hidden; }
+
+@media (min-width: 1441px) { .hero-content { padding-left: max(9%,calc((100vw - 1440px)/2 + 75px)); } }
+@media (max-width: 1050px) {
+  .site-header { grid-template-columns: 92px 1fr auto; padding: 0 3.5%; }
+  .main-nav { gap: 17px; }
+  .main-nav a { font-size: 12px; }
+  .search-box { width: 130px; }
+  .section-wrap { padding-left: 3.5%; padding-right: 3.5%; }
+  .product-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  .demo-banner { font-size: 9px; }
+  .service-bar { padding: 0 4%; }
+  .site-header { height: 64px; grid-template-columns: 42px 1fr auto; padding: 0 4%; }
+  .menu-toggle { display: inline-grid; grid-column: 1; grid-row: 1; }
+  .wordmark { grid-column: 2; grid-row: 1; justify-self: center; font-size: 27px; }
+  .header-tools { grid-column: 3; grid-row: 1; gap: 1px; }
+  .search-box { width: 38px; height: 38px; justify-content: center; padding: 0; background: transparent; }
+  .search-box:focus-within { width: min(190px,44vw); position: absolute; right: 90px; z-index: 2; justify-content: flex-start; padding: 0 10px; background: #f3f3f3; }
+  .search-box input { width: 0; opacity: 0; }
+  .search-box:focus-within input { width: 100%; opacity: 1; }
+  .favorite-shortcut { display: none; }
+  .main-nav { position: absolute; top: 64px; left: 0; right: 0; height: auto; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 4% 14px; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 8px 15px rgba(0,0,0,.05); }
+  .main-nav.open { display: flex; }
+  .main-nav a { min-height: 43px; border-bottom: 1px solid #f1f1f1; font-size: 14px; }
+  .main-nav a::after { display: none; }
+  .hero { min-height: 570px; align-items: flex-end; background: #e3e2dc; }
+  .hero-image { inset: 0; width: 100%; height: 100%; object-position: 60% center; }
+  .hero::after { background: linear-gradient(0deg,rgba(246,245,239,.98) 1%,rgba(246,245,239,.95) 28%,rgba(246,245,239,.22) 71%,rgba(246,245,239,0) 100%); }
+  .hero-content { width: 100%; padding: 0 6% 58px; }
+  .hero h1 { max-width: 510px; font-size: clamp(50px,12vw,78px); }
+  .hero-description { max-width: 320px; margin: 16px 0 19px; font-size: 13px; }
+  .hero-caption { right: 5%; bottom: 17px; font-size: 9px; }
+  .benefits { gap: 7px; font-size: 9px; }
+  .catalog { padding-top: 49px; padding-bottom: 55px; }
+  .catalog-heading { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+  .catalog-note { max-width: none; text-align: left; }
+  .category-row { align-items: flex-start; flex-direction: column; gap: 10px; padding-bottom: 8px; }
+  .category-list { width: 100%; }
+  .sort-control { align-self: flex-end; }
+  .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 27px 10px; }
+  .product-label { top: 8px; left: 8px; padding: 5px 6px; font-size: 8px; }
+  .product-favorite { width: 32px; height: 32px; top: 5px; right: 5px; font-size: 18px; }
+  .product-details { padding-top: 9px; }
+  .product-title-row { flex-direction: column; gap: 3px; }
+  .product-title-row h3 { font-size: 12px; }
+  .product-price { font-size: 11px; }
+  .product-category, .product-color { font-size: 10px; }
+  .product-options { grid-template-columns: 1fr; gap: 6px; margin-top: 9px; }
+  .size-select, .add-button { height: 36px; }
+  .story-band { min-height: 280px; padding: 42px 6%; }
+  .story-stats { width: 120px; height: 120px; flex: 0 0 auto; }
+  .stat-number { font-size: 33px; }
+  .stat-label { font-size: 9px; }
+  .footer { padding: 32px 5% 16px; }
+  .footer-main { grid-template-columns: 1fr; gap: 16px; }
+  .footer-bottom { margin-top: 24px; font-size: 9px; }
+}
+@media (max-width: 410px) {
+  .service-bar { font-size: 9px; }
+  .service-bar div { gap: 6px; }
+  .hero { min-height: 535px; }
+  .hero-content { padding-bottom: 54px; }
+  .hero .button { font-size: 11px; }
+  .story-band { align-items: flex-start; gap: 12px; overflow: hidden; }
+  .story-stats { width: 78px; height: 78px; }
+  .stat-number { font-size: 26px; }
+  .stat-label { font-size: 8px; }
+  .footer-links { flex-wrap: wrap; }
+  .cart-panel { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class="demo-banner">
+      <span>Független bemutatóáruház</span>
+      <span class="banner-divider">•</span>
+      <span>Nem a Nike hivatalos weboldala · Mintatermékek és árak</span>
+    </div>
+    <div class="service-bar">
+      <span>Sportcipő-válogatás · mintaárak forintban</span>
+      <div><a href="#footer">A demóról</a><span aria-hidden="true">|</span><a href="#footer">Tesztüzem</a></div>
+    </div>
+
+    <header class="site-header">
+      <button class="icon-button menu-toggle" id="menuToggle" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="mainNav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="wordmark" href="#" aria-label="Nike mintabolt kezdőlap">NIKE<span class="wordmark-dot">.</span></a>
+      <nav class="main-nav" id="mainNav" aria-label="Főmenü">
+        <a href="#products" data-nav-category="all">Újdonságok</a>
+        <a href="#products" data-nav-category="running">Futás</a>
+        <a href="#products" data-nav-category="lifestyle">Lifestyle</a>
+        <a href="#products" data-nav-category="basketball">Kosárlabda</a>
+        <a class="sale-link" href="#products" data-nav-category="sale">50 000 Ft alatt</a>
+      </nav>
+      <div class="header-tools">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+          <input id="searchInput" type="search" placeholder="Keresés" autocomplete="off" aria-label="Termékek keresése" />
+        </label>
+        <button class="icon-button favorite-shortcut" id="favoritesButton" aria-label="Kedvencek szűrése" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"/></svg>
+        </button>
+        <button class="icon-button cart-trigger" id="cartButton" aria-label="Kosár megnyitása">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <img class="hero-image" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=1800&amp;q=88" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDc2MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIj4KICA8dGl0bGUgaWQ9InRpdGxlIj5BYnN6dHJha3QgZnV0w7NjaXDFkSBpbGx1c3p0csOhY2nDszwvdGl0bGU+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNlOWU3ZTEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzhjN2MwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ1cHBlciIgeDE9IjAiIHkxPSIwIiB4Mj0iLjgiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZhZjlmNSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii42NSIgc3RvcC1jb2xvcj0iI2Q4ZDhkMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNiOWI5YjMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNvbGUiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2Y5ZjhmNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNiOGI4YjIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzaGFkb3ciIHg9Ii0zMCUiIHk9Ii00MCUiIHdpZHRoPSIxNzAlIiBoZWlnaHQ9IjIwMCUiPgogICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyNSIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9Ijc2MCIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI5NTYiIGN5PSIxNDUiIHI9IjIwNiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE5Ii8+CiAgPHBhdGggZD0iTTAgNjEwYzI3MC02MiA0NjEtNDEgNjY4IDlzMzU4IDMzIDUzMi0yMXYxNjJIMHoiIGZpbGw9IiNiNWI2YWUiIG9wYWNpdHk9Ii41OCIvPgogIDxlbGxpcHNlIGN4PSI2MTgiIGN5PSI1ODYiIHJ4PSIzODMiIHJ5PSI3MCIgZmlsbD0iIzMzMyIgb3BhY2l0eT0iLjIyIiBmaWx0ZXI9InVybCgjc2hhZG93KSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzNCA1OCkgcm90YXRlKC05IDQ5MCAzNjApIj4KICAgIDxwYXRoIGQ9Ik0xODQgNDM5YzU5LTM5IDExMS05MSAxNDQtMTY2bDM5LTg5YzEwLTIzIDM3LTM0IDYwLTIzbDE0MyA2N2MzNSAxNyA2MiA0MyA4MyA3Nmw3OSAxMjJjMjcgNDIgODQgNTYgMTM5IDY5bDQ4IDEyYzM5IDEwIDYxIDQ1IDU0IDc2LTUgMjMtMjQgMzctNTUgNDFsLTc0MiA1M2MtODUgNi0xMzItMTctMTQ0LTY4LTEzLTU0IDIxLTEzMCA1Mi0xNzB6IiBmaWxsPSJ1cmwoI3VwcGVyKSIvPgogICAgPHBhdGggZD0iTTE4MiA1NzVjMTA0LTIgMjM3LTE3IDM2MC0zMSAxNTAtMTggMjU0LTMzIDM1Ni0zMWw3MyAxN2MzOCA5IDU4IDMxIDU2IDU3LTIgMjgtMjYgNDQtNjUgNDdsLTcyNyA0MmMtNjUgNC0xMDQtMTAtMTE4LTM5LTE1LTMxIDYtNTUgNjUtNjJ6IiBmaWxsPSJ1cmwoI3NvbGUpIiBzdHJva2U9IiNhYWE5YTIiIHN0cm9rZS13aWR0aD0iNSIvPgogICAgPHBhdGggZD0iTTM4MCAyNDNjMzAtMTAgNjItOSA5MSA0bDEzMiA2MmM0MCAxOSA3NCA1MiA5NCA5MWw0MyA4My0yMjYgMjAtMjA4LTc2IDMxLTgyeiIgZmlsbD0iI2U4ZThlMiIgb3BhY2l0eT0iLjc1Ii8+CiAgICA8cGF0aCBkPSJNMzY4IDI4N2wxNDIgNjVtLTE2Ni0yNSAxNDggNjltLTE3NS0yMiAxNTQgNzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E4YWFhNSIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNMzU1IDI0MWMtMzIgNzgtNjAgMTQxLTEwNiAxOTJtLTUxIDEwMWMxNzktMTIgMzc4LTM4IDU1NC01OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWM5ZTk5IiBzdHJva2Utd2lkdGg9IjciIG9wYWNpdHk9Ii41NSIvPgogICAgPHBhdGggZD0iTTQ0MyAzNDNjNjggMzggMTE3IDgwIDE1MCAxMzMtODItMTMtMTUxLTQ0LTIwNi05MiAxMi0yMSAzMC0zNSA1Ni00MXoiIGZpbGw9IiMyNTI3MjUiLz4KICAgIDxwYXRoIGQ9Ik0yNzggNTIwYzE3My0xMCAzODktMzUgNTU3LTU0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iOCIgb3BhY2l0eT0iLjY1Ii8+CiAgPC9nPgo8L3N2Zz4K" alt="Futócipő illusztrációs demófotója" referrerpolicy="no-referrer" />
+        <div class="hero-content">
+          <p class="eyebrow">Futás · új kollekció</p>
+          <h1>Találd meg<br />a saját tempód.</h1>
+          <p class="hero-description">Könnyű lépések. Hosszú utak. Fedezd fel a mindennapi futáshoz tervezett cipőket.</p>
+          <a class="button button-dark" href="#products">Futócipők felfedezése <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-caption"><span>RUN YOUR WAY</span><span>01 / 04</span></div>
+      </section>
+
+      <div class="benefits" aria-label="Vásárlási információk">
+        <span>Mintatermékek és mintaárak</span><span aria-hidden="true">·</span>
+        <span>Nincs valódi készlet vagy rendelés</span><span aria-hidden="true">·</span>
+        <span>Stripe teszt-checkout</span>
+      </div>
+
+      <section class="catalog section-wrap" id="products">
+        <div class="catalog-heading">
+          <div>
+            <p class="eyebrow">Találd meg a következő kedvenced</p>
+            <h2>Ikonok. Új energiával.</h2>
+          </div>
+          <p class="catalog-note">A képek, árak és készletadatok bemutató célú minták.</p>
+        </div>
+
+        <div class="category-row" aria-label="Termékkategória">
+          <div class="category-list" role="group" aria-label="Kategóriák">
+            <button class="category-chip active" data-category="all" aria-pressed="true">Összes</button>
+            <button class="category-chip" data-category="running" aria-pressed="false">Futás</button>
+            <button class="category-chip" data-category="lifestyle" aria-pressed="false">Lifestyle</button>
+            <button class="category-chip" data-category="basketball" aria-pressed="false">Kosárlabda</button>
+            <button class="category-chip" data-category="sale" aria-pressed="false">50 000 Ft alatt</button>
+          </div>
+          <label class="sort-control">Rendezés
+            <select id="sortSelect" aria-label="Termékek rendezése">
+              <option value="featured">Ajánlott</option>
+              <option value="price-asc">Ár: alacsonytól</option>
+              <option value="price-desc">Ár: magastól</option>
+              <option value="name">Név szerint</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="result-line"><span id="resultCount" aria-live="polite"></span><span>MINTAKATALÓGUS</span></div>
+        <div class="product-grid" id="productGrid"></div>
+        <div class="no-results" id="noResults" hidden>
+          <h3>Nem találtunk ilyen cipőt</h3>
+          <p>Próbálj másik keresést vagy kategóriát.</p>
+          <button class="button button-outline" id="resetFilters">Szűrők törlése</button>
+        </div>
+      </section>
+
+      <section class="story-band">
+        <div class="story-copy">
+          <p class="eyebrow">Mozgásra tervezve</p>
+          <h2>Minden nap<br />egy új rajtvonal.</h2>
+          <p>Fedezd fel a futásra, városi mindennapokra és a pályára készült kollekciókat.</p>
+          <a class="button button-light" href="#products">Válassz cipőt <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="story-stats" aria-label="Bemutatóáruház">
+          <span class="stat-number">JUST</span><span class="stat-label">MOVE</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="footer">
+      <div class="footer-main">
+        <a class="wordmark footer-mark" href="#">NIKE<span class="wordmark-dot">.</span></a>
+        <p>Független, nem hivatalos Nike-termékes webshop demo. A termékek, árak, képek és készletadatok szemléltető minták; ezen az oldalon valódi rendelést ne adj le.</p>
+        <div class="footer-links"><a href="#products">Termékek</a><a href="#footer">Szállítás és visszaküldés</a><a href="#footer">Kapcsolat</a></div>
+      </div>
+      <div class="footer-bottom"><span>Bemutatóáruház</span><span>Demo · Nem hivatalos Nike weboldal</span></div>
+    </footer>
+
+    <aside class="cart-panel" id="cartPanel" aria-hidden="true" aria-labelledby="cartTitle">
+      <div class="cart-header">
+        <div><p class="eyebrow">A válogatásod</p><h2 id="cartTitle">Kosár <span id="cartItemLabel">(0)</span></h2></div>
+        <button class="icon-button close-cart" id="closeCart" aria-label="Kosár bezárása">×</button>
+      </div>
+      <div class="cart-demo-note">Tesztáruház: nincs valódi rendelés, készletfoglalás vagy terhelés.</div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-empty" id="emptyCart"><span class="empty-icon">＋</span><h3>A kosarad még üres</h3><p>Nézz körül a cipők között, és válaszd ki a következő párod.</p><button class="button button-dark" id="continueShopping">Vásárlás folytatása</button></div>
+      <div class="cart-footer" id="cartFooter" hidden>
+        <div class="subtotal-row"><span>Részösszeg</span><strong id="cartSubtotal">0 Ft</strong></div>
+        <p class="shipping-note">A szállítási díj a mintakatalógusban nincs meghatározva.</p>
+        <button class="button button-dark checkout-button" id="checkoutButton">Tovább a teszt-checkoutra <span aria-hidden="true">→</span></button>
+        <p class="checkout-caption">A fizetés Stripe tesztmódban működik, ha be van állítva; valódi összeget nem terhel.</p>
+      </div>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script>
+const products = [
+  { id: "air-force-1", name: "Air Force 1 '07", category: "Lifestyle", group: "lifestyle", color: "Fehér / fehér", price: 42990, image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1000&q=85", fallback: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjgwIj4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmNGYzZWYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlN2U2ZTEiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ic2hvZSIgeDE9IjAiIHkxPSIwIiB4Mj0iLjkiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmIi8+PHN0b3Agb2Zmc2V0PSIuNzIiIHN0b3AtY29sb3I9IiNmMGYwZWQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkM2QzY2YiLz48L2xpbmVhckdyYWRpZW50PjxmaWx0ZXIgaWQ9ImJsdXIiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjE4Ii8+PC9maWx0ZXI+PC9kZWZzPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjgwIiBmaWxsPSJ1cmwoI2JnKSIvPjxjaXJjbGUgY3g9IjYyMCIgY3k9IjExNSIgcj0iMTQyIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDQiLz4KICA8ZWxsaXBzZSBjeD0iNDExIiBjeT0iNTA3IiByeD0iMjc4IiByeT0iNDQiIGZpbGw9IiM0ZjUwNGIiIG9wYWNpdHk9Ii4xOCIgZmlsdGVyPSJ1cmwoI2JsdXIpIi8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzUgNDYpIHJvdGF0ZSgtNyAzMzAgMzIwKSI+CiAgICA8cGF0aCBkPSJNMTE0IDM4NWM0NC0zMSA3Ny04MCAxMDAtMTQzbDI2LTczYzctMTkgMjgtMjggNDctMThsMTAzIDUzYzI4IDE0IDQ5IDMzIDY2IDU5bDYxIDk1YzIzIDM0IDYxIDQ5IDExMSA2M2w0NiAxM2MyNSA3IDQxIDI3IDM4IDQ4LTMgMjAtMjQgMzEtNTkgMzRsLTUzNiAyN2MtNTEgMy04MC0xMy04Ni00NS02LTM2IDE5LTg3IDgzLTExM3oiIGZpbGw9InVybCgjc2hvZSkiIHN0cm9rZT0iI2M3YzhjNCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgICA8cGF0aCBkPSJNMTAyIDUwNGMxNDcgNCAzMDQtNCA0NTgtMjIgNDItNSA4NC01IDEyMSA0bDI0IDExYzE2IDggMjIgMTkgMTggMzEtNCAxMy0xOSAyMC00NSAyMmwtNTQ4IDI5Yy0zOCAyLTY1LTYtNzMtMjMtOC0xOCA5LTM5IDQ1LTUyeiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzVjNmMyIiBzdHJva2Utd2lkdGg9IjUiLz4KICAgIDxwYXRoIGQ9Ik0yNTIgMjA2bDExMiA1OG0tMTM5LTE2IDEzMSA2N20tMTU3LTE5IDE0MSA3NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzVjN2M1IiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTI4MiAxOTljLTMxIDc1LTU5IDEzMy0xMDIgMTc3bS03MCAxNTBjMTM2LTIgMjc4LTE0IDQyOC0zMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzFjM2MwIiBzdHJva2Utd2lkdGg9IjUiIG9wYWNpdHk9Ii44Ii8+CiAgICA8cGF0aCBkPSJNMzQyIDI4NmM1MiAzMSA5NyA3MSAxMjYgMTIzLTcwLTEwLTEyNy0zNi0xNzQtNzYgMTEtMjIgMjYtMzcgNDgtNDd6IiBmaWxsPSIjNGQ1MDRmIi8+CiAgICA8cGF0aCBkPSJNMTQyIDQ1N2MxMjAgMSAyNjctOSAzODUtMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI2IiBvcGFjaXR5PSIuODUiLz4KICA8L2c+Cjwvc3ZnPgo=", badge: "Ikon", sizes: [38, 39, 40, 41, 42, 43, 44, 45] },
+  { id: "pegasus-41", name: "Pegasus 41", category: "Futás", group: "running", color: "Fekete / antracit", price: 62990, image: "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=1000&q=85", fallback: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjgwIj4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlYmVlZjEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkY2UxZTQiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ic2hvZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMyNTJhMmYiLz48c3RvcCBvZmZzZXQ9Ii42NSIgc3RvcC1jb2xvcj0iIzEyMTYxOSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzM5NDA0NCIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0iYmx1ciI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTgiLz48L2ZpbHRlcj48L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2ODAiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iNjQ1IiBjeT0iMTM4IiByPSIxNjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40MyIvPgogIDxlbGxpcHNlIGN4PSI0MDUiIGN5PSI1MTEiIHJ4PSIyNzMiIHJ5PSI0MiIgZmlsbD0iIzIzMjcyYSIgb3BhY2l0eT0iLjIzIiBmaWx0ZXI9InVybCgjYmx1cikiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NyA0OSkgcm90YXRlKC03IDMzMCAzMjApIj4KICAgIDxwYXRoIGQ9Ik0xMTQgMzg1YzQ0LTMxIDc3LTgwIDEwMC0xNDNsMjYtNzNjNy0xOSAyOC0yOCA0Ny0xOGwxMDMgNTNjMjggMTQgNDkgMzMgNjYgNTlsNjEgOTVjMjMgMzQgNjEgNDkgMTExIDYzbDQ2IDEzYzI1IDcgNDEgMjcgMzggNDgtMyAyMC0yNCAzMS01OSAzNGwtNTM2IDI3Yy01MSAzLTgwLTEzLTg2LTQ1LTYtMzYgMTktODcgODMtMTEzeiIgZmlsbD0idXJsKCNzaG9lKSIgc3Ryb2tlPSIjMzUzYTNlIiBzdHJva2Utd2lkdGg9IjUiLz4KICAgIDxwYXRoIGQ9Ik0xMDIgNTA0YzE0NyA0IDMwNC00IDQ1OC0yMiA0Mi01IDg0LTUgMTIxIDRsMjQgMTFjMTYgOCAyMiAxOSAxOCAzMS00IDEzLTE5IDIwLTQ1IDIybC01NDggMjljLTM4IDItNjUtNi03My0yMy04LTE4IDktMzkgNDUtNTJ6IiBmaWxsPSIjZjRmNGYxIiBzdHJva2U9IiNjNmM5Y2EiIHN0cm9rZS13aWR0aD0iNSIvPgogICAgPHBhdGggZD0iTTI1MiAyMDZsMTEyIDU4bS0xMzktMTYgMTMxIDY3bS0xNTctMTkgMTQxIDc1IiBmaWxsPSJub25lIiBzdHJva2U9IiM3MzdkODIiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNMjgyIDE5OWMtMzEgNzUtNTkgMTMzLTEwMiAxNzdtLTcwIDE1MGMxMzYtMiAyNzgtMTQgNDI4LTMxIiBmaWxsPSJub25lIiBzdHJva2U9IiM3NDdiN2UiIHN0cm9rZS13aWR0aD0iNSIgb3BhY2l0eT0iLjgiLz4KICAgIDxwYXRoIGQ9Ik0zNDIgMjg2YzUyIDMxIDk3IDcxIDEyNiAxMjMtNzAtMTAtMTI3LTM2LTE3NC03NiAxMS0yMiAyNi0zNyA0OC00N3oiIGZpbGw9IiNkOWRkZGYiLz4KICAgIDxwYXRoIGQ9Ik0xNDIgNDU3YzEyMCAxIDI2Ny05IDM4NS0yNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MDc3IiBzdHJva2Utd2lkdGg9IjYiIG9wYWNpdHk9Ii44NSIvPgogIDwvZz4KPC9zdmc+Cg==", badge: "Futócipő", sizes: [39, 40, 41, 42, 43, 44, 45, 46] },
+  { id: "dunk-low-retro", name: "Dunk Low Retro", category: "Lifestyle", group: "lifestyle", color: "Fehér / olívazöld", price: 44990, image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=1000&q=85", fallback: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjgwIj4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlZGYwZTkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkY2UzZDkiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ic2hvZSIgeDE9IjAiIHkxPSIwIiB4Mj0iLjgiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZjdmOGY0Ii8+PHN0b3Agb2Zmc2V0PSIuNjQiIHN0b3AtY29sb3I9IiNlN2VhZTQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjYmQzY2EiLz48L2xpbmVhckdyYWRpZW50PjxmaWx0ZXIgaWQ9ImJsdXIiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjE4Ii8+PC9maWx0ZXI+PC9kZWZzPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjgwIiBmaWxsPSJ1cmwoI2JnKSIvPjxjaXJjbGUgY3g9IjYzMyIgY3k9IjEyOCIgcj0iMTY0IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiLz4KICA8ZWxsaXBzZSBjeD0iNDA3IiBjeT0iNTA5IiByeD0iMjc1IiByeT0iNDIiIGZpbGw9IiMzNzQzMzciIG9wYWNpdHk9Ii4yIiBmaWx0ZXI9InVybCgjYmx1cikiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NSA0OCkgcm90YXRlKC03IDMzMCAzMjApIj4KICAgIDxwYXRoIGQ9Ik0xMTQgMzg1YzQ0LTMxIDc3LTgwIDEwMC0xNDNsMjYtNzNjNy0xOSAyOC0yOCA0Ny0xOGwxMDMgNTNjMjggMTQgNDkgMzMgNjYgNTlsNjEgOTVjMjMgMzQgNjEgNDkgMTExIDYzbDQ2IDEzYzI1IDcgNDEgMjcgMzggNDgtMyAyMC0yNCAzMS01OSAzNGwtNTM2IDI3Yy01MSAzLTgwLTEzLTg2LTQ1LTYtMzYgMTktODcgODMtMTEzeiIgZmlsbD0idXJsKCNzaG9lKSIgc3Ryb2tlPSIjYzRjY2MyIiBzdHJva2Utd2lkdGg9IjUiLz4KICAgIDxwYXRoIGQ9Ik0xMDIgNTA0YzE0NyA0IDMwNC00IDQ1OC0yMiA0Mi01IDg0LTUgMTIxIDRsMjQgMTFjMTYgOCAyMiAxOSAxOCAzMS00IDEzLTE5IDIwLTQ1IDIybC01NDggMjljLTM4IDItNjUtNi03My0yMy04LTE4IDktMzkgNDUtNTJ6IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNiY2M1YmMiIHN0cm9rZS13aWR0aD0iNSIvPgogICAgPHBhdGggZD0iTTI1MiAyMDZsMTEyIDU4bS0xMzktMTYgMTMxIDY3bS0xNTctMTkgMTQxIDc1IiBmaWxsPSJub25lIiBzdHJva2U9IiNhM2FkYTIiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNMjgyIDE5OWMtMzEgNzUtNTkgMTMzLTEwMiAxNzdtLTcwIDE1MGMxMzYtMiAyNzgtMTQgNDI4LTMxIiBmaWxsPSJub25lIiBzdHJva2U9IiNhNWFmYTQiIHN0cm9rZS13aWR0aD0iNSIgb3BhY2l0eT0iLjgiLz4KICAgIDxwYXRoIGQ9Ik0zNDIgMjg2YzUyIDMxIDk3IDcxIDEyNiAxMjMtNzAtMTAtMTI3LTM2LTE3NC03NiAxMS0yMiAyNi0zNyA0OC00N3oiIGZpbGw9IiM1MTY2NGQiLz4KICAgIDxwYXRoIGQ9Ik0xNDIgNDU3YzEyMCAxIDI2Ny05IDM4NS0yNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjYiIG9wYWNpdHk9Ii45Ii8+CiAgPC9nPgo8L3N2Zz4K", badge: "Klasszikus", sizes: [38, 39, 40, 41, 42, 43, 44, 45] },
+  { id: "vomero-18", name: "Vomero 18", category: "Futás", group: "running", color: "Rózsaszín / krém", price: 67990, image: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=1000&q=85", fallback: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjgwIj4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmMmU3ZTQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlNGQ4ZDUiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ic2hvZSIgeDE9IjAiIHkxPSIwIiB4Mj0iLjkiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZjdlZWVhIi8+PHN0b3Agb2Zmc2V0PSIuNjgiIHN0b3AtY29sb3I9IiNlOGQ1ZDAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjZmI5YjQiLz48L2xpbmVhckdyYWRpZW50PjxmaWx0ZXIgaWQ9ImJsdXIiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjE4Ii8+PC9maWx0ZXI+PC9kZWZzPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjgwIiBmaWxsPSJ1cmwoI2JnKSIvPjxjaXJjbGUgY3g9IjYzMCIgY3k9IjEyOCIgcj0iMTY2IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNCIvPgogIDxlbGxpcHNlIGN4PSI0MDMiIGN5PSI1MTAiIHJ4PSIyNzgiIHJ5PSI0MyIgZmlsbD0iIzU4M2YzYiIgb3BhY2l0eT0iLjE5IiBmaWx0ZXI9InVybCgjYmx1cikiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3OCA0OCkgcm90YXRlKC03IDMzMCAzMjApIj4KICAgIDxwYXRoIGQ9Ik0xMTQgMzg1YzQ0LTMxIDc3LTgwIDEwMC0xNDNsMjYtNzNjNy0xOSAyOC0yOCA0Ny0xOGwxMDMgNTNjMjggMTQgNDkgMzMgNjYgNTlsNjEgOTVjMjMgMzQgNjEgNDkgMTExIDYzbDQ2IDEzYzI1IDcgNDEgMjcgMzggNDgtMyAyMC0yNCAzMS01OSAzNGwtNTM2IDI3Yy01MSAzLTgwLTEzLTg2LTQ1LTYtMzYgMTktODcgODMtMTEzeiIgZmlsbD0idXJsKCNzaG9lKSIgc3Ryb2tlPSIjZDFiZmJhIiBzdHJva2Utd2lkdGg9IjUiLz4KICAgIDxwYXRoIGQ9Ik0xMDIgNTA0YzE0NyA0IDMwNC00IDQ1OC0yMiA0Mi01IDg0LTUgMTIxIDRsMjQgMTFjMTYgOCAyMiAxOSAxOCAzMS00IDEzLTE5IDIwLTQ1IDIybC01NDggMjljLTM4IDItNjUtNi03My0yMy04LTE4IDktMzkgNDUtNTJ6IiBmaWxsPSIjZjZlZWViIiBzdHJva2U9IiNjYmI4YjIiIHN0cm9rZS13aWR0aD0iNSIvPgogICAgPHBhdGggZD0iTTI1MiAyMDZsMTEyIDU4bS0xMzktMTYgMTMxIDY3bS0xNTctMTkgMTQxIDc1IiBmaWxsPSJub25lIiBzdHJva2U9IiNiODlkOTciIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNMjgyIDE5OWMtMzEgNzUtNTkgMTMzLTEwMiAxNzdtLTcwIDE1MGMxMzYtMiAyNzgtMTQgNDI4LTMxIiBmaWxsPSJub25lIiBzdHJva2U9IiNiYmE2YTAiIHN0cm9rZS13aWR0aD0iNSIgb3BhY2l0eT0iLjgiLz4KICAgIDxwYXRoIGQ9Ik0zNDIgMjg2YzUyIDMxIDk3IDcxIDEyNiAxMjMtNzAtMTAtMTI3LTM2LTE3NC03NiAxMS0yMiAyNi0zNyA0OC00N3oiIGZpbGw9IiNhYTY2NWIiLz4KICAgIDxwYXRoIGQ9Ik0xNDIgNDU3YzEyMCAxIDI2Ny05IDM4NS0yNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjYiIG9wYWNpdHk9Ii44NSIvPgogIDwvZz4KPC9zdmc+Cg==", badge: "Párnázott", sizes: [38, 39, 40, 41, 42, 43, 44, 45] },
+  { id: "air-max-dn8", name: "Air Max Dn8", category: "Lifestyle", group: "lifestyle", color: "Fehér / szürke", price: 72990, image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1000&q=85", fallback: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjgwIj4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmNGYzZWYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlN2U2ZTEiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ic2hvZSIgeDE9IjAiIHkxPSIwIiB4Mj0iLjkiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmIi8+PHN0b3Agb2Zmc2V0PSIuNzIiIHN0b3AtY29sb3I9IiNmMGYwZWQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkM2QzY2YiLz48L2xpbmVhckdyYWRpZW50PjxmaWx0ZXIgaWQ9ImJsdXIiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjE4Ii8+PC9maWx0ZXI+PC9kZWZzPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjgwIiBmaWxsPSJ1cmwoI2JnKSIvPjxjaXJjbGUgY3g9IjYyMCIgY3k9IjExNSIgcj0iMTQyIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDQiLz4KICA8ZWxsaXBzZSBjeD0iNDExIiBjeT0iNTA3IiByeD0iMjc4IiByeT0iNDQiIGZpbGw9IiM0ZjUwNGIiIG9wYWNpdHk9Ii4xOCIgZmlsdGVyPSJ1cmwoI2JsdXIpIi8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzUgNDYpIHJvdGF0ZSgtNyAzMzAgMzIwKSI+CiAgICA8cGF0aCBkPSJNMTE0IDM4NWM0NC0zMSA3Ny04MCAxMDAtMTQzbDI2LTczYzctMTkgMjgtMjggNDctMThsMTAzIDUzYzI4IDE0IDQ5IDMzIDY2IDU5bDYxIDk1YzIzIDM0IDYxIDQ5IDExMSA2M2w0NiAxM2MyNSA3IDQxIDI3IDM4IDQ4LTMgMjAtMjQgMzEtNTkgMzRsLTUzNiAyN2MtNTEgMy04MC0xMy04Ni00NS02LTM2IDE5LTg3IDgzLTExM3oiIGZpbGw9InVybCgjc2hvZSkiIHN0cm9rZT0iI2M3YzhjNCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgICA8cGF0aCBkPSJNMTAyIDUwNGMxNDcgNCAzMDQtNCA0NTgtMjIgNDItNSA4NC01IDEyMSA0bDI0IDExYzE2IDggMjIgMTkgMTggMzEtNCAxMy0xOSAyMC00NSAyMmwtNTQ4IDI5Yy0zOCAyLTY1LTYtNzMtMjMtOC0xOCA5LTM5IDQ1LTUyeiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzVjNmMyIiBzdHJva2Utd2lkdGg9IjUiLz4KICAgIDxwYXRoIGQ9Ik0yNTIgMjA2bDExMiA1OG0tMTM5LTE2IDEzMSA2N20tMTU3LTE5IDE0MSA3NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzVjN2M1IiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTI4MiAxOTljLTMxIDc1LTU5IDEzMy0xMDIgMTc3bS03MCAxNTBjMTM2LTIgMjc4LTE0IDQyOC0zMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzFjM2MwIiBzdHJva2Utd2lkdGg9IjUiIG9wYWNpdHk9Ii44Ii8+CiAgICA8cGF0aCBkPSJNMzQyIDI4NmM1MiAzMSA5NyA3MSAxMjYgMTIzLTcwLTEwLTEyNy0zNi0xNzQtNzYgMTEtMjIgMjYtMzcgNDgtNDd6IiBmaWxsPSIjNGQ1MDRmIi8+CiAgICA8cGF0aCBkPSJNMTQyIDQ1N2MxMjAgMSAyNjctOSAzODUtMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI2IiBvcGFjaXR5PSIuODUiLz4KICA8L2c+Cjwvc3ZnPgo=", badge: "Újdonság", sizes: [39, 40, 41, 42, 43, 44, 45] },
+  { id: "gt-cut-academy", name: "G.T. Cut Academy", category: "Kosárlabda", group: "basketball", color: "Fekete / fehér", price: 38990, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=85", fallback: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjgwIj4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlYmVlZjEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkY2UxZTQiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ic2hvZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMyNTJhMmYiLz48c3RvcCBvZmZzZXQ9Ii42NSIgc3RvcC1jb2xvcj0iIzEyMTYxOSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzM5NDA0NCIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0iYmx1ciI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTgiLz48L2ZpbHRlcj48L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2ODAiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iNjQ1IiBjeT0iMTM4IiByPSIxNjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40MyIvPgogIDxlbGxpcHNlIGN4PSI0MDUiIGN5PSI1MTEiIHJ4PSIyNzMiIHJ5PSI0MiIgZmlsbD0iIzIzMjcyYSIgb3BhY2l0eT0iLjIzIiBmaWx0ZXI9InVybCgjYmx1cikiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NyA0OSkgcm90YXRlKC03IDMzMCAzMjApIj4KICAgIDxwYXRoIGQ9Ik0xMTQgMzg1YzQ0LTMxIDc3LTgwIDEwMC0xNDNsMjYtNzNjNy0xOSAyOC0yOCA0Ny0xOGwxMDMgNTNjMjggMTQgNDkgMzMgNjYgNTlsNjEgOTVjMjMgMzQgNjEgNDkgMTExIDYzbDQ2IDEzYzI1IDcgNDEgMjcgMzggNDgtMyAyMC0yNCAzMS01OSAzNGwtNTM2IDI3Yy01MSAzLTgwLTEzLTg2LTQ1LTYtMzYgMTktODcgODMtMTEzeiIgZmlsbD0idXJsKCNzaG9lKSIgc3Ryb2tlPSIjMzUzYTNlIiBzdHJva2Utd2lkdGg9IjUiLz4KICAgIDxwYXRoIGQ9Ik0xMDIgNTA0YzE0NyA0IDMwNC00IDQ1OC0yMiA0Mi01IDg0LTUgMTIxIDRsMjQgMTFjMTYgOCAyMiAxOSAxOCAzMS00IDEzLTE5IDIwLTQ1IDIybC01NDggMjljLTM4IDItNjUtNi03My0yMy04LTE4IDktMzkgNDUtNTJ6IiBmaWxsPSIjZjRmNGYxIiBzdHJva2U9IiNjNmM5Y2EiIHN0cm9rZS13aWR0aD0iNSIvPgogICAgPHBhdGggZD0iTTI1MiAyMDZsMTEyIDU4bS0xMzktMTYgMTMxIDY3bS0xNTctMTkgMTQxIDc1IiBmaWxsPSJub25lIiBzdHJva2U9IiM3MzdkODIiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNMjgyIDE5OWMtMzEgNzUtNTkgMTMzLTEwMiAxNzdtLTcwIDE1MGMxMzYtMiAyNzgtMTQgNDI4LTMxIiBmaWxsPSJub25lIiBzdHJva2U9IiM3NDdiN2UiIHN0cm9rZS13aWR0aD0iNSIgb3BhY2l0eT0iLjgiLz4KICAgIDxwYXRoIGQ9Ik0zNDIgMjg2YzUyIDMxIDk3IDcxIDEyNiAxMjMtNzAtMTAtMTI3LTM2LTE3NC03NiAxMS0yMiAyNi0zNyA0OC00N3oiIGZpbGw9IiNkOWRkZGYiLz4KICAgIDxwYXRoIGQ9Ik0xNDIgNDU3YzEyMCAxIDI2Ny05IDM4NS0yNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjc3MDc3IiBzdHJva2Utd2lkdGg9IjYiIG9wYWNpdHk9Ii44NSIvPgogIDwvZz4KPC9zdmc+Cg==", badge: "Pályára", sizes: [39, 40, 41, 42, 43, 44, 45, 46] },
+  { id: "p-6000", name: "P-6000", category: "Lifestyle", group: "lifestyle", color: "Fehér / ezüst", price: 47990, image: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=1000&q=85", fallback: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjgwIj4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlZGYwZTkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkY2UzZDkiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ic2hvZSIgeDE9IjAiIHkxPSIwIiB4Mj0iLjgiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZjdmOGY0Ii8+PHN0b3Agb2Zmc2V0PSIuNjQiIHN0b3AtY29sb3I9IiNlN2VhZTQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjYmQzY2EiLz48L2xpbmVhckdyYWRpZW50PjxmaWx0ZXIgaWQ9ImJsdXIiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjE4Ii8+PC9maWx0ZXI+PC9kZWZzPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjgwIiBmaWxsPSJ1cmwoI2JnKSIvPjxjaXJjbGUgY3g9IjYzMyIgY3k9IjEyOCIgcj0iMTY0IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiLz4KICA8ZWxsaXBzZSBjeD0iNDA3IiBjeT0iNTA5IiByeD0iMjc1IiByeT0iNDIiIGZpbGw9IiMzNzQzMzciIG9wYWNpdHk9Ii4yIiBmaWx0ZXI9InVybCgjYmx1cikiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NSA0OCkgcm90YXRlKC03IDMzMCAzMjApIj4KICAgIDxwYXRoIGQ9Ik0xMTQgMzg1YzQ0LTMxIDc3LTgwIDEwMC0xNDNsMjYtNzNjNy0xOSAyOC0yOCA0Ny0xOGwxMDMgNTNjMjggMTQgNDkgMzMgNjYgNTlsNjEgOTVjMjMgMzQgNjEgNDkgMTExIDYzbDQ2IDEzYzI1IDcgNDEgMjcgMzggNDgtMyAyMC0yNCAzMS01OSAzNGwtNTM2IDI3Yy01MSAzLTgwLTEzLTg2LTQ1LTYtMzYgMTktODcgODMtMTEzeiIgZmlsbD0idXJsKCNzaG9lKSIgc3Ryb2tlPSIjYzRjY2MyIiBzdHJva2Utd2lkdGg9IjUiLz4KICAgIDxwYXRoIGQ9Ik0xMDIgNTA0YzE0NyA0IDMwNC00IDQ1OC0yMiA0Mi01IDg0LTUgMTIxIDRsMjQgMTFjMTYgOCAyMiAxOSAxOCAzMS00IDEzLTE5IDIwLTQ1IDIybC01NDggMjljLTM4IDItNjUtNi03My0yMy04LTE4IDktMzkgNDUtNTJ6IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNiY2M1YmMiIHN0cm9rZS13aWR0aD0iNSIvPgogICAgPHBhdGggZD0iTTI1MiAyMDZsMTEyIDU4bS0xMzktMTYgMTMxIDY3bS0xNTctMTkgMTQxIDc1IiBmaWxsPSJub25lIiBzdHJva2U9IiNhM2FkYTIiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNMjgyIDE5OWMtMzEgNzUtNTkgMTMzLTEwMiAxNzdtLTcwIDE1MGMxMzYtMiAyNzgtMTQgNDI4LTMxIiBmaWxsPSJub25lIiBzdHJva2U9IiNhNWFmYTQiIHN0cm9rZS13aWR0aD0iNSIgb3BhY2l0eT0iLjgiLz4KICAgIDxwYXRoIGQ9Ik0zNDIgMjg2YzUyIDMxIDk3IDcxIDEyNiAxMjMtNzAtMTAtMTI3LTM2LTE3NC03NiAxMS0yMiAyNi0zNyA0OC00N3oiIGZpbGw9IiM1MTY2NGQiLz4KICAgIDxwYXRoIGQ9Ik0xNDIgNDU3YzEyMCAxIDI2Ny05IDM4NS0yNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjYiIG9wYWNpdHk9Ii45Ii8+CiAgPC9nPgo8L3N2Zz4K", badge: "Retro futás", sizes: [38, 39, 40, 41, 42, 43, 44, 45] },
+  { id: "structure-25", name: "Structure 25", category: "Futás", group: "running", color: "Krém / terrakotta", price: 54990, image: "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=1000&q=85", fallback: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjgwIj4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmMmU3ZTQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlNGQ4ZDUiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ic2hvZSIgeDE9IjAiIHkxPSIwIiB4Mj0iLjkiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZjdlZWVhIi8+PHN0b3Agb2Zmc2V0PSIuNjgiIHN0b3AtY29sb3I9IiNlOGQ1ZDAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjZmI5YjQiLz48L2xpbmVhckdyYWRpZW50PjxmaWx0ZXIgaWQ9ImJsdXIiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjE4Ii8+PC9maWx0ZXI+PC9kZWZzPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjgwIiBmaWxsPSJ1cmwoI2JnKSIvPjxjaXJjbGUgY3g9IjYzMCIgY3k9IjEyOCIgcj0iMTY2IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNCIvPgogIDxlbGxpcHNlIGN4PSI0MDMiIGN5PSI1MTAiIHJ4PSIyNzgiIHJ5PSI0MyIgZmlsbD0iIzU4M2YzYiIgb3BhY2l0eT0iLjE5IiBmaWx0ZXI9InVybCgjYmx1cikiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3OCA0OCkgcm90YXRlKC03IDMzMCAzMjApIj4KICAgIDxwYXRoIGQ9Ik0xMTQgMzg1YzQ0LTMxIDc3LTgwIDEwMC0xNDNsMjYtNzNjNy0xOSAyOC0yOCA0Ny0xOGwxMDMgNTNjMjggMTQgNDkgMzMgNjYgNTlsNjEgOTVjMjMgMzQgNjEgNDkgMTExIDYzbDQ2IDEzYzI1IDcgNDEgMjcgMzggNDgtMyAyMC0yNCAzMS01OSAzNGwtNTM2IDI3Yy01MSAzLTgwLTEzLTg2LTQ1LTYtMzYgMTktODcgODMtMTEzeiIgZmlsbD0idXJsKCNzaG9lKSIgc3Ryb2tlPSIjZDFiZmJhIiBzdHJva2Utd2lkdGg9IjUiLz4KICAgIDxwYXRoIGQ9Ik0xMDIgNTA0YzE0NyA0IDMwNC00IDQ1OC0yMiA0Mi01IDg0LTUgMTIxIDRsMjQgMTFjMTYgOCAyMiAxOSAxOCAzMS00IDEzLTE5IDIwLTQ1IDIybC01NDggMjljLTM4IDItNjUtNi03My0yMy04LTE4IDktMzkgNDUtNTJ6IiBmaWxsPSIjZjZlZWViIiBzdHJva2U9IiNjYmI4YjIiIHN0cm9rZS13aWR0aD0iNSIvPgogICAgPHBhdGggZD0iTTI1MiAyMDZsMTEyIDU4bS0xMzktMTYgMTMxIDY3bS0xNTctMTkgMTQxIDc1IiBmaWxsPSJub25lIiBzdHJva2U9IiNiODlkOTciIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNMjgyIDE5OWMtMzEgNzUtNTkgMTMzLTEwMiAxNzdtLTcwIDE1MGMxMzYtMiAyNzgtMTQgNDI4LTMxIiBmaWxsPSJub25lIiBzdHJva2U9IiNiYmE2YTAiIHN0cm9rZS13aWR0aD0iNSIgb3BhY2l0eT0iLjgiLz4KICAgIDxwYXRoIGQ9Ik0zNDIgMjg2YzUyIDMxIDk3IDcxIDEyNiAxMjMtNzAtMTAtMTI3LTM2LTE3NC03NiAxMS0yMiAyNi0zNyA0OC00N3oiIGZpbGw9IiNhYTY2NWIiLz4KICAgIDxwYXRoIGQ9Ik0xNDIgNDU3YzEyMCAxIDI2Ny05IDM4NS0yNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjYiIG9wYWNpdHk9Ii44NSIvPgogIDwvZz4KPC9zdmc+Cg==", badge: "Stabil futás", sizes: [39, 40, 41, 42, 43, 44, 45, 46] }
+];
+
+if (typeof module !== "undefined" && module.exports) module.exports = products;
+else globalThis.SHOP_PRODUCTS = products;
+
+    </script>
+    <script>
+const PRODUCTS = window.SHOP_PRODUCTS;
+const MAX_QUANTITY = 10;
+const money = new Intl.NumberFormat("hu-HU", { style: "currency", currency: "HUF", maximumFractionDigits: 0 });
+const productGrid = document.getElementById("productGrid");
+const cartPanel = document.getElementById("cartPanel");
+const overlay = document.getElementById("overlay");
+const toast = document.getElementById("toast");
+const cart = loadCart();
+const favorites = new Set(loadStringList("nike-demo-favorites"));
+let activeCategory = "all";
+let searchTerm = "";
+let sortMode = "featured";
+let favoritesOnly = false;
+let toastTimer;
+
+function readStoredJson(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch (error) {
+    console.warn(`Could not read ${key} from local storage.`, error);
+    return fallback;
+  }
+}
+
+function loadStringList(key) {
+  const value = readStoredJson(key, []);
+  return Array.isArray(value) ? value.filter((item) => typeof item === "string") : [];
+}
+
+function loadCart() {
+  const stored = readStoredJson("nike-demo-cart", []);
+  if (!Array.isArray(stored)) return [];
+  return stored.filter((item) =>
+    item &&
+    PRODUCTS.some((product) => product.id === item.id && product.sizes.includes(Number(item.size))) &&
+    Number.isInteger(item.quantity) &&
+    item.quantity > 0 &&
+    item.quantity <= MAX_QUANTITY
+  );
+}
+
+function saveState() {
+  try {
+    localStorage.setItem("nike-demo-cart", JSON.stringify(cart));
+    localStorage.setItem("nike-demo-favorites", JSON.stringify([...favorites]));
+  } catch (error) {
+    console.error("Could not save the demo shop state in this browser.", error);
+    showToast("A böngésző nem engedte a kosár mentését; frissítés után elveszhet.");
+  }
+}
+
+function showToast(message) {
+  window.clearTimeout(toastTimer);
+  toast.textContent = message;
+  toast.classList.add("show");
+  toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+function useFallbackImage(image) {
+  if (image.dataset.fallback && !image.dataset.fallbackUsed) {
+    image.dataset.fallbackUsed = "true";
+    image.src = image.dataset.fallback;
+  }
+}
+
+document.addEventListener("error", (event) => {
+  if (event.target instanceof HTMLImageElement) useFallbackImage(event.target);
+}, true);
+document.querySelectorAll("img[data-fallback]").forEach((image) => {
+  if (image.complete && image.naturalWidth === 0) useFallbackImage(image);
+});
+
+function matchingProducts() {
+  let results = PRODUCTS.filter((product) => {
+    const matchesCategory = activeCategory === "all" || activeCategory === "sale" || product.group === activeCategory;
+    const matchesSearch = `${product.name} ${product.category} ${product.color}`.toLocaleLowerCase("hu").includes(searchTerm);
+    const matchesFavorite = !favoritesOnly || favorites.has(product.id);
+    return matchesCategory && matchesSearch && matchesFavorite;
+  });
+  if (activeCategory === "sale") results = results.filter((product) => product.price < 50000);
+  if (sortMode === "price-asc") results.sort((a, b) => a.price - b.price);
+  if (sortMode === "price-desc") results.sort((a, b) => b.price - a.price);
+  if (sortMode === "name") results.sort((a, b) => a.name.localeCompare(b.name, "hu"));
+  return results;
+}
+
+function renderProducts() {
+  const results = matchingProducts();
+  productGrid.innerHTML = results.map((product) => `
+    <article class="product-card" data-product-id="${product.id}">
+      <div class="product-art">
+        <img src="${product.image}" data-fallback="${product.fallback}" alt="${product.name} — illusztrációs mintafotó" loading="lazy" referrerpolicy="no-referrer" />
+        <span class="product-label">${product.badge}</span>
+        <button class="product-favorite" type="button" data-favorite="${product.id}" aria-label="${favorites.has(product.id) ? "Eltávolítás a kedvencekből" : "Hozzáadás a kedvencekhez"}" aria-pressed="${favorites.has(product.id)}">${favorites.has(product.id) ? "♥" : "♡"}</button>
+      </div>
+      <div class="product-details">
+        <div class="product-title-row"><h3>${product.name}</h3><strong class="product-price">${money.format(product.price)}</strong></div>
+        <p class="product-category">${product.category}</p>
+        <p class="product-color">${product.color} · mintaszín</p>
+        <div class="product-options">
+          <select class="size-select" aria-label="${product.name} méret">
+            <option value="">Méret</option>
+            ${product.sizes.map((size) => `<option value="${size}">EU ${size}</option>`).join("")}
+          </select>
+          <button class="add-button" type="button" data-add="${product.id}">Kosárba</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+  document.getElementById("resultCount").textContent = `${results.length} bemutatótermék`;
+  document.getElementById("noResults").hidden = results.length > 0;
+  productGrid.hidden = results.length === 0;
+}
+
+function updateCategory(category) {
+  activeCategory = category;
+  document.querySelectorAll(".category-chip").forEach((button) => {
+    const isActive = button.dataset.category === category;
+    button.classList.toggle("active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+  });
+  renderProducts();
+}
+
+function updateCart() {
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const subtotal = cart.reduce((sum, item) => {
+    const product = PRODUCTS.find((candidate) => candidate.id === item.id);
+    return sum + (product ? product.price * item.quantity : 0);
+  }, 0);
+  document.getElementById("cartCount").textContent = count > 99 ? "99+" : String(count);
+  document.getElementById("cartItemLabel").textContent = `(${count})`;
+  document.getElementById("cartSubtotal").textContent = money.format(subtotal);
+  document.getElementById("emptyCart").hidden = cart.length > 0;
+  document.getElementById("cartFooter").hidden = cart.length === 0;
+  document.getElementById("cartItems").innerHTML = cart.map((item) => {
+    const product = PRODUCTS.find((candidate) => candidate.id === item.id);
+    if (!product) return "";
+    return `
+      <article class="cart-line" data-cart-id="${product.id}" data-size="${item.size}">
+        <img src="${product.image}" data-fallback="${product.fallback}" alt="" referrerpolicy="no-referrer" />
+        <div class="cart-line-info">
+          <h3>${product.name}</h3>
+          <p>${product.color}</p><p>EU ${item.size} · mintatermék</p>
+          <div class="cart-line-actions">
+            <span class="quantity-control">
+              <button type="button" data-quantity="-1" aria-label="Egy darabbal kevesebb">−</button>
+              <span>${item.quantity}</span>
+              <button type="button" data-quantity="1" aria-label="Egy darabbal több">+</button>
+            </span>
+            <button class="remove-line" type="button" data-remove>Eltávolítás</button>
+          </div>
+        </div>
+        <strong class="cart-line-price">${money.format(product.price * item.quantity)}</strong>
+      </article>
+    `;
+  }).join("");
+}
+
+function openCart() {
+  cartPanel.classList.add("open");
+  overlay.classList.add("open");
+  document.body.classList.add("cart-open");
+  cartPanel.setAttribute("aria-hidden", "false");
+  document.getElementById("closeCart").focus();
+}
+
+function closeCart() {
+  cartPanel.classList.remove("open");
+  overlay.classList.remove("open");
+  document.body.classList.remove("cart-open");
+  cartPanel.setAttribute("aria-hidden", "true");
+}
+
+function addProduct(productId, size) {
+  const product = PRODUCTS.find((candidate) => candidate.id === productId);
+  if (!product || !product.sizes.includes(size)) {
+    showToast("Válassz érvényes cipőméretet.");
+    return;
+  }
+  const existing = cart.find((item) => item.id === productId && item.size === size);
+  if (existing && existing.quantity >= MAX_QUANTITY) {
+    showToast(`Ebből a méretből legfeljebb ${MAX_QUANTITY} darab tehető a kosárba.`);
+    return;
+  }
+  if (existing) existing.quantity += 1;
+  else cart.push({ id: productId, size, quantity: 1 });
+  saveState();
+  updateCart();
+  showToast(`${product.name} · EU ${size} a kosárba került.`);
+}
+
+function setQuantity(productId, size, change) {
+  const item = cart.find((line) => line.id === productId && line.size === size);
+  if (!item) return;
+  item.quantity += change;
+  if (item.quantity <= 0) cart.splice(cart.indexOf(item), 1);
+  if (item.quantity > MAX_QUANTITY) item.quantity = MAX_QUANTITY;
+  saveState();
+  updateCart();
+}
+
+async function beginCheckout() {
+  const button = document.getElementById("checkoutButton");
+  if (cart.length === 0) return;
+  button.disabled = true;
+  button.textContent = "Kapcsolódás…";
+  try {
+    const response = await fetch("/api/create-checkout-session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ items: cart.map(({ id, size, quantity }) => ({ id, size, quantity })) })
+    });
+    if (!response.headers.get("content-type")?.includes("application/json")) {
+      throw new Error("A checkout API nincs beállítva ezen az előnézeti oldalon; a bemutató nem fogad rendelést.");
+    }
+    const result = await response.json();
+    if (!response.ok || typeof result.url !== "string") {
+      throw new Error(result.error || "A teszt-checkout jelenleg nem érhető el.");
+    }
+    const checkoutUrl = new URL(result.url);
+    if (checkoutUrl.protocol !== "https:" || checkoutUrl.hostname !== "checkout.stripe.com") {
+      throw new Error("A checkout szolgáltató címe nem érvényes.");
+    }
+    window.location.assign(result.url);
+  } catch (error) {
+    console.error("Checkout could not be started.", error);
+    showToast(error.message || "A checkout most nem érhető el. Próbáld újra később.");
+    button.disabled = false;
+    button.innerHTML = 'Tovább a teszt-checkoutra <span aria-hidden="true">→</span>';
+  }
+}
+
+document.querySelectorAll(".category-chip").forEach((button) => {
+  button.addEventListener("click", () => updateCategory(button.dataset.category));
+});
+
+document.querySelectorAll("[data-nav-category]").forEach((link) => {
+  link.addEventListener("click", () => {
+    updateCategory(link.dataset.navCategory);
+    document.getElementById("mainNav").classList.remove("open");
+    document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
+  });
+});
+
+document.getElementById("searchInput").addEventListener("input", (event) => {
+  searchTerm = event.target.value.trim().toLocaleLowerCase("hu");
+  renderProducts();
+});
+document.getElementById("sortSelect").addEventListener("change", (event) => {
+  sortMode = event.target.value;
+  renderProducts();
+});
+document.getElementById("favoritesButton").addEventListener("click", (event) => {
+  favoritesOnly = !favoritesOnly;
+  event.currentTarget.setAttribute("aria-pressed", String(favoritesOnly));
+  renderProducts();
+});
+
+productGrid.addEventListener("click", (event) => {
+  const favoriteButton = event.target.closest("[data-favorite]");
+  if (favoriteButton) {
+    const productId = favoriteButton.dataset.favorite;
+    if (favorites.has(productId)) favorites.delete(productId);
+    else favorites.add(productId);
+    saveState();
+    renderProducts();
+    return;
+  }
+
+  const addButton = event.target.closest("[data-add]");
+  if (!addButton) return;
+  const card = addButton.closest(".product-card");
+  const size = Number(card.querySelector(".size-select").value);
+  addProduct(addButton.dataset.add, size);
+});
+
+document.getElementById("cartItems").addEventListener("click", (event) => {
+  const line = event.target.closest(".cart-line");
+  if (!line) return;
+  const productId = line.dataset.cartId;
+  const size = Number(line.dataset.size);
+  if (event.target.closest("[data-remove]")) {
+    const index = cart.findIndex((item) => item.id === productId && item.size === size);
+    if (index >= 0) cart.splice(index, 1);
+    saveState();
+    updateCart();
+    return;
+  }
+  const quantityButton = event.target.closest("[data-quantity]");
+  if (quantityButton) setQuantity(productId, size, Number(quantityButton.dataset.quantity));
+});
+
+document.getElementById("cartButton").addEventListener("click", openCart);
+document.getElementById("closeCart").addEventListener("click", closeCart);
+document.getElementById("continueShopping").addEventListener("click", closeCart);
+document.getElementById("checkoutButton").addEventListener("click", beginCheckout);
+overlay.addEventListener("click", closeCart);
+document.getElementById("sortSelect").addEventListener("change", () => {
+  document.getElementById("products").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+document.getElementById("resetFilters").addEventListener("click", () => {
+  searchTerm = "";
+  favoritesOnly = false;
+  document.getElementById("searchInput").value = "";
+  document.getElementById("favoritesButton").setAttribute("aria-pressed", "false");
+  updateCategory("all");
+});
+document.getElementById("menuToggle").addEventListener("click", (event) => {
+  const menu = document.getElementById("mainNav");
+  const open = menu.classList.toggle("open");
+  event.currentTarget.setAttribute("aria-expanded", String(open));
+  event.currentTarget.setAttribute("aria-label", open ? "Menü bezárása" : "Menü megnyitása");
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeCart();
+    document.getElementById("mainNav").classList.remove("open");
+    document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
+  }
+});
+
+async function handleCheckoutReturn() {
+  const params = new URLSearchParams(window.location.search);
+  const outcome = params.get("checkout");
+  if (outcome === "cancel") {
+    showToast("A teszt-checkout megszakadt; a kosarad megmaradt.");
+    return;
+  }
+  if (outcome !== "success") return;
+  const sessionId = params.get("session_id");
+  if (!sessionId) {
+    showToast("A fizetés állapotát nem lehetett ellenőrizni.");
+    return;
+  }
+  try {
+    const response = await fetch(`/api/checkout-status?session_id=${encodeURIComponent(sessionId)}`);
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "A fizetés állapota nem elérhető.");
+    if (result.paymentStatus === "paid") {
+      cart.splice(0, cart.length);
+      saveState();
+      updateCart();
+      showToast("Sikeres Stripe-tesztfizetés. Valódi rendelés nem jött létre.");
+    } else {
+      showToast("A tesztfizetés feldolgozása még folyamatban van.");
+    }
+  } catch (error) {
+    console.error("Could not verify checkout status.", error);
+    showToast(error.message || "Nem sikerült ellenőrizni a tesztfizetést.");
+  } finally {
+    window.history.replaceState({}, "", window.location.pathname);
+  }
+}
+
+renderProducts();
+updateCart();
+handleCheckoutReturn();
+
+    </script>
+  </body>
+</html>
