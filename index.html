@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NOVA — Gondosan válogatott termékek</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>N</text></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="announcement">Ingyenes szállítás 25 000 Ft felett</div>
+    <header class="header">
+      <button class="icon-button menu-button" aria-label="Menü">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="brand" href="#" aria-label="NOVA kezdőlap">NOVA</a>
+      <nav class="nav" aria-label="Főmenü">
+        <a href="#products">Újdonságok</a><a href="#products">Divat</a><a href="#products">Otthon</a><a href="#products">Ékszerek</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" aria-label="Keresés"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg></button>
+        <button class="icon-button" aria-label="Fiók"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5.5 20c.7-4 2.9-6 6.5-6s5.8 2 6.5 6"/></svg></button>
+        <button class="icon-button cart-button" aria-label="Kosár" id="cartButton"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 7H6"/></svg><span class="cart-count" id="cartCount">0</span></button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">Új tavaszi kollekció</p>
+          <h1>Mindennapok,<br />újragondolva.</h1>
+          <p class="hero-copy">Időtálló darabok, természetes anyagok és nyugodt színek – minőségi választás minden alkalomra.</p>
+          <a class="primary-button" href="#products">Vásárlás <span>→</span></a>
+        </div>
+        <div class="hero-visual" role="img" aria-label="Női ruházat és kiegészítők válogatása">
+          <div class="arch arch-left"></div><div class="arch arch-right"></div>
+          <div class="product-bag"><div class="bag-handle"></div><div class="bag-body"></div></div>
+          <div class="product-shoe"><div class="shoe-upper"></div><div class="shoe-sole"></div></div>
+          <div class="product-vase"><div class="vase-neck"></div><div class="vase-body"></div></div>
+        </div>
+      </section>
+      <section class="products-section" id="products">
+        <div class="section-heading">
+          <div><p class="eyebrow">Szerelmeseinknek</p><h2>Kiemelt termékek</h2></div>
+          <a href="#" class="text-link">Összes termék <span>→</span></a>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-image image-sand"><span class="badge">Új</span><button class="favorite" aria-label="Kedvencekhez">♡</button><div class="bag-product"><div class="mini-handle"></div></div></div>
+            <div class="product-info"><div><h3>Barcelona táska</h3><p>Bézs bőrhatású</p></div><strong>34 900 Ft</strong></div>
+            <button class="add-button" data-name="Barcelona táska">Kosárba</button>
+          </article>
+          <article class="product-card">
+            <div class="product-image image-cream"><button class="favorite" aria-label="Kedvencekhez">♡</button><div class="shoe-product"><div class="shoe-body"></div><div class="shoe-base"></div></div></div>
+            <div class="product-info"><div><h3>Nora sneaker</h3><p>Tejszín / natúr</p></div><strong>28 500 Ft</strong></div>
+            <button class="add-button" data-name="Nora sneaker">Kosárba</button>
+          </article>
+          <article class="product-card">
+            <div class="product-image image-olive"><span class="badge">Bestseller</span><button class="favorite" aria-label="Kedvencekhez">♡</button><div class="bottle-product"><div class="bottle-cap"></div><div class="bottle-label">NOVA</div></div></div>
+            <div class="product-info"><div><h3>Termosz kulacs</h3><p>Olajzöld, 500 ml</p></div><strong>12 900 Ft</strong></div>
+            <button class="add-button" data-name="Termosz kulacs">Kosárba</button>
+          </article>
+          <article class="product-card">
+            <div class="product-image image-blush"><button class="favorite" aria-label="Kedvencekhez">♡</button><div class="lamp-product"><div class="lamp-shade"></div><div class="lamp-stem"></div><div class="lamp-base"></div></div></div>
+            <div class="product-info"><div><h3>Rózsa asztali lámpa</h3><p>Matt porcelán</p></div><strong>21 500 Ft</strong></div>
+            <button class="add-button" data-name="Rózsa asztali lámpa">Kosárba</button>
+          </article>
+        </div>
+      </section>
+    </main>
+    <aside class="cart-panel" id="cartPanel" aria-hidden="true">
+      <div class="cart-header"><h2>A kosarad</h2><button class="icon-button" id="closeCart" aria-label="Bezárás">×</button></div>
+      <div class="cart-items" id="cartItems"><p class="empty-cart">A kosarad jelenleg üres.</p></div>
+    </aside>
+    <div class="overlay" id="overlay"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
