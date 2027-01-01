@@ -3,76 +3,144 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NOVA — Gondosan válogatott termékek</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>N</text></svg>" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Független Nike-termékes webshop demó sportcipőkkel, kereséssel és kosárral." />
+    <title>NIKE — Mozgásban vagy</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22 font-family=%22Arial%22 font-weight=%22bold%22>N</text></svg>" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="announcement">Ingyenes szállítás 25 000 Ft felett</div>
-    <header class="header">
-      <button class="icon-button menu-button" aria-label="Menü">
-        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <div class="demo-banner">
+      <span>Független bemutatóáruház</span>
+      <span class="banner-divider">•</span>
+      <span>Nem a Nike hivatalos weboldala · Mintatermékek és árak</span>
+    </div>
+    <div class="service-bar">
+      <span>Sportcipő-válogatás · mintaárak forintban</span>
+      <div><a href="#footer">A demóról</a><span aria-hidden="true">|</span><a href="#footer">Tesztüzem</a></div>
+    </div>
+
+    <header class="site-header">
+      <button class="icon-button menu-toggle" id="menuToggle" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="mainNav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <a class="brand" href="#" aria-label="NOVA kezdőlap">NOVA</a>
-      <nav class="nav" aria-label="Főmenü">
-        <a href="#products">Újdonságok</a><a href="#products">Divat</a><a href="#products">Otthon</a><a href="#products">Ékszerek</a>
+      <a class="wordmark" href="#" aria-label="Nike mintabolt kezdőlap">NIKE<span class="wordmark-dot">.</span></a>
+      <nav class="main-nav" id="mainNav" aria-label="Főmenü">
+        <a href="#products" data-nav-category="all">Újdonságok</a>
+        <a href="#products" data-nav-category="running">Futás</a>
+        <a href="#products" data-nav-category="lifestyle">Lifestyle</a>
+        <a href="#products" data-nav-category="basketball">Kosárlabda</a>
+        <a class="sale-link" href="#products" data-nav-category="sale">50 000 Ft alatt</a>
       </nav>
-      <div class="header-actions">
-        <button class="icon-button" aria-label="Keresés"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg></button>
-        <button class="icon-button" aria-label="Fiók"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5.5 20c.7-4 2.9-6 6.5-6s5.8 2 6.5 6"/></svg></button>
-        <button class="icon-button cart-button" aria-label="Kosár" id="cartButton"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 7H6"/></svg><span class="cart-count" id="cartCount">0</span></button>
+      <div class="header-tools">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+          <input id="searchInput" type="search" placeholder="Keresés" autocomplete="off" aria-label="Termékek keresése" />
+        </label>
+        <button class="icon-button favorite-shortcut" id="favoritesButton" aria-label="Kedvencek szűrése" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"/></svg>
+        </button>
+        <button class="icon-button cart-trigger" id="cartButton" aria-label="Kosár megnyitása">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
       </div>
     </header>
+
     <main>
       <section class="hero">
+        <img class="hero-image" src="assets/runner-hero.svg" alt="Futócipő művészi demóillusztrációja" />
         <div class="hero-content">
-          <p class="eyebrow">Új tavaszi kollekció</p>
-          <h1>Mindennapok,<br />újragondolva.</h1>
-          <p class="hero-copy">Időtálló darabok, természetes anyagok és nyugodt színek – minőségi választás minden alkalomra.</p>
-          <a class="primary-button" href="#products">Vásárlás <span>→</span></a>
+          <p class="eyebrow">Futás · új kollekció</p>
+          <h1>Találd meg<br />a saját tempód.</h1>
+          <p class="hero-description">Könnyű lépések. Hosszú utak. Fedezd fel a mindennapi futáshoz tervezett cipőket.</p>
+          <a class="button button-dark" href="#products">Futócipők felfedezése <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="hero-visual" role="img" aria-label="Női ruházat és kiegészítők válogatása">
-          <div class="arch arch-left"></div><div class="arch arch-right"></div>
-          <div class="product-bag"><div class="bag-handle"></div><div class="bag-body"></div></div>
-          <div class="product-shoe"><div class="shoe-upper"></div><div class="shoe-sole"></div></div>
-          <div class="product-vase"><div class="vase-neck"></div><div class="vase-body"></div></div>
+        <div class="hero-caption"><span>RUN YOUR WAY</span><span>01 / 04</span></div>
+      </section>
+
+      <div class="benefits" aria-label="Vásárlási információk">
+        <span>Mintatermékek és mintaárak</span><span aria-hidden="true">·</span>
+        <span>Nincs valódi készlet vagy rendelés</span><span aria-hidden="true">·</span>
+        <span>Stripe teszt-checkout</span>
+      </div>
+
+      <section class="catalog section-wrap" id="products">
+        <div class="catalog-heading">
+          <div>
+            <p class="eyebrow">Találd meg a következő kedvenced</p>
+            <h2>Ikonok. Új energiával.</h2>
+          </div>
+          <p class="catalog-note">A képek, árak és készletadatok bemutató célú minták.</p>
+        </div>
+
+        <div class="category-row" aria-label="Termékkategória">
+          <div class="category-list" role="group" aria-label="Kategóriák">
+            <button class="category-chip active" data-category="all" aria-pressed="true">Összes</button>
+            <button class="category-chip" data-category="running" aria-pressed="false">Futás</button>
+            <button class="category-chip" data-category="lifestyle" aria-pressed="false">Lifestyle</button>
+            <button class="category-chip" data-category="basketball" aria-pressed="false">Kosárlabda</button>
+            <button class="category-chip" data-category="sale" aria-pressed="false">50 000 Ft alatt</button>
+          </div>
+          <label class="sort-control">Rendezés
+            <select id="sortSelect" aria-label="Termékek rendezése">
+              <option value="featured">Ajánlott</option>
+              <option value="price-asc">Ár: alacsonytól</option>
+              <option value="price-desc">Ár: magastól</option>
+              <option value="name">Név szerint</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="result-line"><span id="resultCount" aria-live="polite"></span><span>MINTAKATALÓGUS</span></div>
+        <div class="product-grid" id="productGrid"></div>
+        <div class="no-results" id="noResults" hidden>
+          <h3>Nem találtunk ilyen cipőt</h3>
+          <p>Próbálj másik keresést vagy kategóriát.</p>
+          <button class="button button-outline" id="resetFilters">Szűrők törlése</button>
         </div>
       </section>
-      <section class="products-section" id="products">
-        <div class="section-heading">
-          <div><p class="eyebrow">Szerelmeseinknek</p><h2>Kiemelt termékek</h2></div>
-          <a href="#" class="text-link">Összes termék <span>→</span></a>
+
+      <section class="story-band">
+        <div class="story-copy">
+          <p class="eyebrow">Mozgásra tervezve</p>
+          <h2>Minden nap<br />egy új rajtvonal.</h2>
+          <p>Fedezd fel a futásra, városi mindennapokra és a pályára készült kollekciókat.</p>
+          <a class="button button-light" href="#products">Válassz cipőt <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="product-grid">
-          <article class="product-card">
-            <div class="product-image image-sand"><span class="badge">Új</span><button class="favorite" aria-label="Kedvencekhez">♡</button><div class="bag-product"><div class="mini-handle"></div></div></div>
-            <div class="product-info"><div><h3>Barcelona táska</h3><p>Bézs bőrhatású</p></div><strong>34 900 Ft</strong></div>
-            <button class="add-button" data-name="Barcelona táska">Kosárba</button>
-          </article>
-          <article class="product-card">
-            <div class="product-image image-cream"><button class="favorite" aria-label="Kedvencekhez">♡</button><div class="shoe-product"><div class="shoe-body"></div><div class="shoe-base"></div></div></div>
-            <div class="product-info"><div><h3>Nora sneaker</h3><p>Tejszín / natúr</p></div><strong>28 500 Ft</strong></div>
-            <button class="add-button" data-name="Nora sneaker">Kosárba</button>
-          </article>
-          <article class="product-card">
-            <div class="product-image image-olive"><span class="badge">Bestseller</span><button class="favorite" aria-label="Kedvencekhez">♡</button><div class="bottle-product"><div class="bottle-cap"></div><div class="bottle-label">NOVA</div></div></div>
-            <div class="product-info"><div><h3>Termosz kulacs</h3><p>Olajzöld, 500 ml</p></div><strong>12 900 Ft</strong></div>
-            <button class="add-button" data-name="Termosz kulacs">Kosárba</button>
-          </article>
-          <article class="product-card">
-            <div class="product-image image-blush"><button class="favorite" aria-label="Kedvencekhez">♡</button><div class="lamp-product"><div class="lamp-shade"></div><div class="lamp-stem"></div><div class="lamp-base"></div></div></div>
-            <div class="product-info"><div><h3>Rózsa asztali lámpa</h3><p>Matt porcelán</p></div><strong>21 500 Ft</strong></div>
-            <button class="add-button" data-name="Rózsa asztali lámpa">Kosárba</button>
-          </article>
+        <div class="story-stats" aria-label="Bemutatóáruház">
+          <span class="stat-number">JUST</span><span class="stat-label">MOVE</span>
         </div>
       </section>
     </main>
-    <aside class="cart-panel" id="cartPanel" aria-hidden="true">
-      <div class="cart-header"><h2>A kosarad</h2><button class="icon-button" id="closeCart" aria-label="Bezárás">×</button></div>
-      <div class="cart-items" id="cartItems"><p class="empty-cart">A kosarad jelenleg üres.</p></div>
+
+    <footer class="footer" id="footer">
+      <div class="footer-main">
+        <a class="wordmark footer-mark" href="#">NIKE<span class="wordmark-dot">.</span></a>
+        <p>Független, nem hivatalos Nike-termékes webshop demo. A termékek, árak, képek és készletadatok szemléltető minták; ezen az oldalon valódi rendelést ne adj le.</p>
+        <div class="footer-links"><a href="#products">Termékek</a><a href="#footer">Szállítás és visszaküldés</a><a href="#footer">Kapcsolat</a></div>
+      </div>
+      <div class="footer-bottom"><span>Bemutatóáruház</span><span>Demo · Nem hivatalos Nike weboldal</span></div>
+    </footer>
+
+    <aside class="cart-panel" id="cartPanel" aria-hidden="true" aria-labelledby="cartTitle">
+      <div class="cart-header">
+        <div><p class="eyebrow">A válogatásod</p><h2 id="cartTitle">Kosár <span id="cartItemLabel">(0)</span></h2></div>
+        <button class="icon-button close-cart" id="closeCart" aria-label="Kosár bezárása">×</button>
+      </div>
+      <div class="cart-demo-note">Tesztáruház: nincs valódi rendelés, készletfoglalás vagy terhelés.</div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-empty" id="emptyCart"><span class="empty-icon">＋</span><h3>A kosarad még üres</h3><p>Nézz körül a cipők között, és válaszd ki a következő párod.</p><button class="button button-dark" id="continueShopping">Vásárlás folytatása</button></div>
+      <div class="cart-footer" id="cartFooter" hidden>
+        <div class="subtotal-row"><span>Részösszeg</span><strong id="cartSubtotal">0 Ft</strong></div>
+        <p class="shipping-note">A szállítási díj a mintakatalógusban nincs meghatározva.</p>
+        <button class="button button-dark checkout-button" id="checkoutButton">Tovább a teszt-checkoutra <span aria-hidden="true">→</span></button>
+        <p class="checkout-caption">A fizetés Stripe tesztmódban működik, ha be van állítva; valódi összeget nem terhel.</p>
+      </div>
     </aside>
     <div class="overlay" id="overlay"></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="catalog.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title">
+  <title id="title">Absztrakt futócipő illusztráció</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e9e7e1"/>
+      <stop offset="1" stop-color="#c8c7c0"/>
+    </linearGradient>
+    <linearGradient id="upper" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#faf9f5"/>
+      <stop offset=".65" stop-color="#d8d8d2"/>
+      <stop offset="1" stop-color="#b9b9b3"/>
+    </linearGradient>
+    <linearGradient id="sole" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f9f8f4"/>
+      <stop offset="1" stop-color="#b8b8b2"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-40%" width="170%" height="200%">
+      <feGaussianBlur stdDeviation="25"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="760" fill="url(#bg)"/>
+  <circle cx="956" cy="145" r="206" fill="#fff" opacity=".19"/>
+  <path d="M0 610c270-62 461-41 668 9s358 33 532-21v162H0z" fill="#b5b6ae" opacity=".58"/>
+  <ellipse cx="618" cy="586" rx="383" ry="70" fill="#333" opacity=".22" filter="url(#shadow)"/>
+  <g transform="translate(134 58) rotate(-9 490 360)">
+    <path d="M184 439c59-39 111-91 144-166l39-89c10-23 37-34 60-23l143 67c35 17 62 43 83 76l79 122c27 42 84 56 139 69l48 12c39 10 61 45 54 76-5 23-24 37-55 41l-742 53c-85 6-132-17-144-68-13-54 21-130 52-170z" fill="url(#upper)"/>
+    <path d="M182 575c104-2 237-17 360-31 150-18 254-33 356-31l73 17c38 9 58 31 56 57-2 28-26 44-65 47l-727 42c-65 4-104-10-118-39-15-31 6-55 65-62z" fill="url(#sole)" stroke="#aaa9a2" stroke-width="5"/>
+    <path d="M380 243c30-10 62-9 91 4l132 62c40 19 74 52 94 91l43 83-226 20-208-76 31-82z" fill="#e8e8e2" opacity=".75"/>
+    <path d="M368 287l142 65m-166-25 148 69m-175-22 154 70" fill="none" stroke="#a8aaa5" stroke-width="10" stroke-linecap="round"/>
+    <path d="M355 241c-32 78-60 141-106 192m-51 101c179-12 378-38 554-58" fill="none" stroke="#9c9e99" stroke-width="7" opacity=".55"/>
+    <path d="M443 343c68 38 117 80 150 133-82-13-151-44-206-92 12-21 30-35 56-41z" fill="#252725"/>
+    <path d="M278 520c173-10 389-35 557-54" fill="none" stroke="#fff" stroke-width="8" opacity=".65"/>
+  </g>
+</svg>

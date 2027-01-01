@@ -1,0 +1,13 @@
+{
+  "name": "nike-demo-shop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent Nike product storefront demo with a test-only Stripe Checkout API",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node dev-server.js",
+    "test": "node --test"
+  }
+}
