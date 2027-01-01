@@ -164,6 +164,60 @@
       </div>
     </div>
 
+    <div class="modal checkout-modal" id="checkoutModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="modal-backdrop" data-checkout-close></div>
+      <div class="checkout-card">
+        <button class="icon-button checkout-close" type="button" data-checkout-close aria-label="Pénztár bezárása">×</button>
+        <div class="checkout-head">
+          <p class="eyebrow">NOVA · Biztonságos rendelés</p>
+          <h2 id="checkoutTitle">Fizetés</h2>
+        </div>
+        <ol class="checkout-steps" aria-label="Rendelés lépései">
+          <li class="active" data-checkout-step-indicator="1"><span>1</span>Adatok</li>
+          <li data-checkout-step-indicator="2"><span>2</span>Szállítás</li>
+          <li data-checkout-step-indicator="3"><span>3</span>Áttekintés</li>
+        </ol>
+        <form id="checkoutForm" novalidate>
+          <div class="checkout-step active" data-checkout-step="1">
+            <div class="form-grid">
+              <label>Név<input name="name" autocomplete="name" required /></label>
+              <label>E-mail<input name="email" type="email" autocomplete="email" required /></label>
+              <label>Telefon<input name="phone" type="tel" autocomplete="tel" required /></label>
+              <label>Irányítószám<input name="postal" autocomplete="postal-code" inputmode="numeric" required /></label>
+              <label class="full-width">Utca, házszám<input name="address" autocomplete="street-address" required /></label>
+              <label class="full-width">Város<input name="city" autocomplete="address-level2" required /></label>
+            </div>
+          </div>
+          <div class="checkout-step" data-checkout-step="2">
+            <fieldset class="delivery-options">
+              <legend>Szállítási mód</legend>
+              <label><input type="radio" name="delivery" value="Házhoz szállítás" checked /><span><strong>Házhoz szállítás</strong><small>2-4 munkanap · 1 990 Ft</small></span></label>
+              <label><input type="radio" name="delivery" value="Csomagpont" /><span><strong>Csomagpont</strong><small>2-4 munkanap · 990 Ft</small></span></label>
+              <label><input type="radio" name="delivery" value="Személyes átvétel" /><span><strong>Személyes átvétel</strong><small>Budapest, ingyenes</small></span></label>
+            </fieldset>
+          </div>
+          <div class="checkout-step" data-checkout-step="3">
+            <div class="order-review">
+              <div id="checkoutCustomer"></div>
+              <div class="order-items" id="checkoutItems"></div>
+              <div class="cart-total"><span>Fizetendő</span><strong id="checkoutTotal">0 Ft</strong></div>
+            </div>
+          </div>
+          <div class="checkout-actions">
+            <button type="button" class="checkout-back" id="checkoutBack" hidden>Vissza</button>
+            <button type="button" class="checkout-next" id="checkoutNext">Tovább <span>→</span></button>
+          </div>
+        </form>
+        <div class="checkout-success" id="checkoutSuccess" hidden>
+          <span class="success-mark">✓</span>
+          <p class="eyebrow">Rendelés rögzítve</p>
+          <h2>Köszönjük a rendelésed!</h2>
+          <p id="checkoutSuccessText"></p>
+          <button type="button" class="checkout-next" data-checkout-close>Befejezés</button>
+        </div>
+      </div>
+    </div>
+
     <div class="overlay" id="overlay"></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="script.js"></script>
