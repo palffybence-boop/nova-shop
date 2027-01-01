@@ -15,9 +15,12 @@ const formatPrice = (price) => `${new Intl.NumberFormat("hu-HU").format(price)} 
 
 let activeFilter = "Összes";
 let searchQuery = "";
-let cart = JSON.parse(localStorage.getItem("nova-cart") || "[]");
-let favorites = JSON.parse(localStorage.getItem("nova-favorites") || "[]");
+let cart = [];
+let favorites = [];
+try { cart = JSON.parse(localStorage.getItem("nova-cart") || "[]"); } catch (error) { cart = []; }
+try { favorites = JSON.parse(localStorage.getItem("nova-favorites") || "[]"); } catch (error) { favorites = []; }
 let toastTimer;
+let checkoutStep = 1;
 
 const productGrid = $("#productGrid");
 const cartPanel = $("#cartPanel");
@@ -204,11 +207,152 @@ function closeQuickView() {
   document.body.classList.remove("locked");
 }
 
+function cartSubtotal() {
+  return cart.reduce((sum, item) => {
+    const product = products.find((entry) => entry.id === item.id);
+    return sum + (product ? product.price * item.quantity : 0);
+  }, 0);
+}
+
+function selectedDeliveryFee() {
+  const selected = $('input[name="delivery"]:checked');
+  if (!selected) return 0;
+  if (selected.value === "Házhoz szállítás") return cartSubtotal() >= 25000 ? 0 : 1990;
+  if (selected.value === "Csomagpont") return cartSubtotal() >= 25000 ? 0 : 990;
+  return 0;
+}
+
+function openCheckout() {
+  if (!cart.length) {
+    showToast("Előbb tegyél terméket a kosárba");
+    return;
+  }
+  closeCart();
+  checkoutStep = 1;
+  $("#checkoutForm").hidden = false;
+  $("#checkoutSuccess").hidden = true;
+  showCheckoutStep();
+  $("#checkoutModal").classList.add("open");
+  $("#checkoutModal").setAttribute("aria-hidden", "false");
+  document.body.classList.add("locked");
+  $("#checkoutTitle").focus();
+  $("#checkoutForm input")?.focus();
+}
+
+function closeCheckout() {
+  $("#checkoutModal").classList.remove("open");
+  $("#checkoutModal").setAttribute("aria-hidden", "true");
+  document.body.classList.remove("locked");
+}
+
+function showCheckoutStep() {
+  $$("[data-checkout-step]").forEach((step) => step.classList.toggle("active", Number(step.dataset.checkoutStep) === checkoutStep));
+  $$("[data-checkout-step-indicator]").forEach((indicator) => indicator.classList.toggle("active", Number(indicator.dataset.checkoutStepIndicator) <= checkoutStep));
+  $("#checkoutBack").hidden = checkoutStep === 1;
+  $("#checkoutNext").innerHTML = checkoutStep === 3 ? "Megrendelem <span>→</span>" : "Tovább <span>→</span>";
+  if (checkoutStep === 3) renderCheckoutReview();
+  const activeStep = $(`[data-checkout-step="${checkoutStep}"]`);
+  const firstControl = activeStep?.querySelector("input");
+  firstControl?.focus();
+}
+
+function validateCheckoutDetails() {
+  let valid = true;
+  const fields = $$('[data-checkout-step="1"] input[required]');
+  fields.forEach((field) => {
+    const invalid = !field.value.trim() || (field.type === "email" && !field.validity.valid);
+    field.classList.toggle("invalid", invalid);
+    field.setAttribute("aria-invalid", String(invalid));
+    if (invalid) valid = false;
+  });
+  if (!valid) {
+    const firstInvalid = fields.find((field) => field.getAttribute("aria-invalid") === "true");
+    firstInvalid?.focus();
+    showToast("Kérjük, töltsd ki az összes kötelező mezőt");
+  }
+  return valid;
+}
+
+function renderCheckoutReview() {
+  const form = new FormData($("#checkoutForm"));
+  $("#checkoutCustomer").innerHTML = `
+    <strong>${escapeHtml(form.get("name"))}</strong><br>
+    ${escapeHtml(form.get("address"))}<br>
+    ${escapeHtml(form.get("postal"))} ${escapeHtml(form.get("city"))}<br>
+    ${escapeHtml(form.get("email"))} · ${escapeHtml(form.get("phone"))}<br>
+    Szállítás: ${escapeHtml(form.get("delivery"))}
+  `;
+  $("#checkoutItems").innerHTML = cart.map((item) => {
+    const product = products.find((entry) => entry.id === item.id);
+    return `<div class="order-review-row"><span>${product.name} × ${item.quantity}${item.variant ? ` · ${escapeHtml(item.variant)}` : ""}</span><strong>${formatPrice(product.price * item.quantity)}</strong></div>`;
+  }).join("");
+  $("#checkoutTotal").textContent = formatPrice(cartSubtotal() + selectedDeliveryFee());
+}
+
+function escapeHtml(value) {
+  const div = document.createElement("div");
+  div.textContent = value || "";
+  return div.innerHTML;
+}
+
+function placeOrder() {
+  const form = new FormData($("#checkoutForm"));
+  const order = {
+    id: `NOVA-${Date.now().toString().slice(-8)}`,
+    createdAt: new Date().toISOString(),
+    customer: {
+      name: form.get("name"),
+      email: form.get("email"),
+      phone: form.get("phone"),
+      address: form.get("address"),
+      postal: form.get("postal"),
+      city: form.get("city")
+    },
+    delivery: form.get("delivery"),
+    items: cart,
+    total: cartSubtotal() + selectedDeliveryFee()
+  };
+  localStorage.setItem("nova-last-order", JSON.stringify(order));
+  cart = [];
+  persist();
+  renderCart();
+  $("#checkoutForm").hidden = true;
+  $("#checkoutSuccess").hidden = false;
+  $("#checkoutSuccessText").textContent = `${order.id} · ${formatPrice(order.total)} · Visszaigazolást küldünk a ${order.customer.email} címre.`;
+  $("#checkoutSuccess [data-checkout-close]").focus();
+}
+
 $("#cartButton").addEventListener("click", openCart);
 $("#closeCart").addEventListener("click", closeCart);
 overlay.addEventListener("click", () => {
   closeCart();
   closeQuickView();
+  closeCheckout();
+});
+
+$$("[data-checkout-close]").forEach((button) => button.addEventListener("click", closeCheckout));
+
+$("#checkoutNext").addEventListener("click", () => {
+  if (checkoutStep === 1 && !validateCheckoutDetails()) return;
+  if (checkoutStep === 3) {
+    placeOrder();
+    return;
+  }
+  checkoutStep += 1;
+  showCheckoutStep();
+});
+
+$("#checkoutBack").addEventListener("click", () => {
+  if (checkoutStep <= 1) return;
+  checkoutStep -= 1;
+  showCheckoutStep();
+});
+
+$$(".form-grid input").forEach((field) => {
+  field.addEventListener("input", () => {
+    field.classList.remove("invalid");
+    field.setAttribute("aria-invalid", "false");
+  });
 });
 
 productGrid.addEventListener("click", (event) => {
@@ -347,13 +491,34 @@ $("#quickModal").addEventListener("click", (event) => {
 });
 
 $("#checkoutButton").addEventListener("click", () => {
-  showToast("A szimulált fizetéshez készen áll a kosarad");
+  openCheckout();
 });
 
 document.addEventListener("keydown", (event) => {
+  if (event.key === "Tab") {
+    const activeContainer = $(".modal.open .modal-card, .modal.open .checkout-card, .cart-panel.open");
+    if (activeContainer) {
+      const focusable = [...activeContainer.querySelectorAll('button:not([hidden]), input:not([hidden]), select:not([hidden]), [href], [tabindex]:not([tabindex="-1"])')]
+        .filter((element) => !element.disabled && element.offsetParent !== null);
+      if (focusable.length) {
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    }
+  }
   if (event.key !== "Escape") return;
   closeCart();
   closeQuickView();
+  closeCheckout();
+  $("#mainNav").classList.remove("open");
+  $("#menuButton").setAttribute("aria-expanded", "false");
   $("#searchOverlay").classList.remove("open");
   $("#searchOverlay").setAttribute("aria-hidden", "true");
   document.body.classList.remove("locked");
