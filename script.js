@@ -57,6 +57,20 @@ function showToast(message) {
   toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2600);
 }
 
+function useFallbackImage(image) {
+  if (image.dataset.fallback && !image.dataset.fallbackUsed) {
+    image.dataset.fallbackUsed = "true";
+    image.src = image.dataset.fallback;
+  }
+}
+
+document.addEventListener("error", (event) => {
+  if (event.target instanceof HTMLImageElement) useFallbackImage(event.target);
+}, true);
+document.querySelectorAll("img[data-fallback]").forEach((image) => {
+  if (image.complete && image.naturalWidth === 0) useFallbackImage(image);
+});
+
 function matchingProducts() {
   let results = PRODUCTS.filter((product) => {
     const matchesCategory = activeCategory === "all" || activeCategory === "sale" || product.group === activeCategory;
@@ -76,7 +90,7 @@ function renderProducts() {
   productGrid.innerHTML = results.map((product) => `
     <article class="product-card" data-product-id="${product.id}">
       <div class="product-art">
-        <img src="${product.image}" alt="${product.name} — bemutató cipőillusztráció" loading="lazy" />
+        <img src="${product.image}" data-fallback="${product.fallback}" alt="${product.name} — illusztrációs mintafotó" loading="lazy" referrerpolicy="no-referrer" />
         <span class="product-label">${product.badge}</span>
         <button class="product-favorite" type="button" data-favorite="${product.id}" aria-label="${favorites.has(product.id) ? "Eltávolítás a kedvencekből" : "Hozzáadás a kedvencekhez"}" aria-pressed="${favorites.has(product.id)}">${favorites.has(product.id) ? "♥" : "♡"}</button>
       </div>
@@ -125,7 +139,7 @@ function updateCart() {
     if (!product) return "";
     return `
       <article class="cart-line" data-cart-id="${product.id}" data-size="${item.size}">
-        <img src="${product.image}" alt="" />
+        <img src="${product.image}" data-fallback="${product.fallback}" alt="" referrerpolicy="no-referrer" />
         <div class="cart-line-info">
           <h3>${product.name}</h3>
           <p>${product.color}</p><p>EU ${item.size} · mintatermék</p>

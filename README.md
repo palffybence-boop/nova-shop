@@ -37,7 +37,7 @@ Ne engedélyezd az éles kártyaterhelést a bemutatóadatokkal. Éles használa
 - `api/create-checkout-session.js`: szerveroldali, Stripe tesztmódú Checkout Session létrehozása.
 - `api/checkout-status.js`: sikeres visszatéréskor a fizetési státusz lekérdezése.
 - `api/stripe-webhook.js`: Stripe webhook aláírásellenőrzése.
-- `assets/*.svg`: saját készítésű, márkajelzés nélküli cipőillusztrációk.
+- `assets/*.svg`: saját készítésű, márkajelzés nélküli fallback illusztrációk; elsődlegesen Unsplash mintafotók jelennek meg.
 
 ## Tesztek
 
