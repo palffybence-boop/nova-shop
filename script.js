@@ -44,9 +44,11 @@ function saveState() {
   try {
     localStorage.setItem("nike-demo-cart", JSON.stringify(cart));
     localStorage.setItem("nike-demo-favorites", JSON.stringify([...favorites]));
+    return true;
   } catch (error) {
     console.error("Could not save the demo shop state in this browser.", error);
     showToast("A böngésző nem engedte a kosár mentését; frissítés után elveszhet.");
+    return false;
   }
 }
 
@@ -186,9 +188,9 @@ function addProduct(productId, size) {
   }
   if (existing) existing.quantity += 1;
   else cart.push({ id: productId, size, quantity: 1 });
-  saveState();
+  const saved = saveState();
   updateCart();
-  showToast(`${product.name} · EU ${size} a kosárba került.`);
+  if (saved) showToast(`${product.name} · EU ${size} a kosárba került.`);
 }
 
 function setQuantity(productId, size, change) {
@@ -340,9 +342,11 @@ async function handleCheckoutReturn() {
     if (!response.ok) throw new Error(result.error || "A fizetés állapota nem elérhető.");
     if (result.paymentStatus === "paid") {
       cart.splice(0, cart.length);
-      saveState();
+      const saved = saveState();
       updateCart();
-      showToast("Sikeres Stripe-tesztfizetés. Valódi rendelés nem jött létre.");
+      showToast(saved
+        ? "Sikeres Stripe-tesztfizetés. Valódi rendelés nem jött létre."
+        : "A tesztfizetés sikeres, de a kosár mentése nem sikerült; frissítés után visszaállhat.");
     } else {
       showToast("A tesztfizetés feldolgozása még folyamatban van.");
     }
